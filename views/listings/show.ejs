@@ -1,8 +1,8 @@
 <% layout("/layouts/boilerplate") %>
 
 <script>
-  const mapToken = "<%= process.env.MAP_TOKEN %>";
-  const coordinates = <%- listing.geometry? JSON.stringify(listing.geometry.coordinates): "null"%>;
+  const coordinates = <%- JSON.stringify(coordinates) %>;
+  const mapToken = "<%= mapToken %>";
 </script>
 
 <% let avgRating = 0; if (listing.reviews.length > 0) { avgRating = Math.floor(
@@ -39,21 +39,20 @@
         <span>🌅 Scenic Views</span>
       </div>
 
+      <% if (currUser && listing.owner && listing.owner._id.equals(currUser._id)) { %>
       <div class="listing-links">
-        <a
-          href="/listings/<%= listing._id %>/edit"
-          class="btn btn-danger action-btn"
-        >
+        <a href="/listings/<%= listing._id %>/edit" class="btn btn-danger action-btn">
           Edit
         </a>
 
-        <form
-          method="POST"
-          action="/listings/<%= listing._id %>?_method=DELETE"
-        >
-          <button type="submit" class="btn btn-outline-dark action-btn">Delete</button>
+        <form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
+          <button type="submit" class="btn btn-outline-dark action-btn">
+            Delete
+          </button>
         </form>
       </div>
+      <% } %>
+
 
       <hr />
 
@@ -69,10 +68,7 @@
       </div>
 
       <div class="host-card">
-        <img
-          src="<%= listing.owner.profileUrl || '/images/default-user.png' %>"
-          alt="host"
-        />
+        <img src="<%= listing.owner.profileUrl || '/images/default-user.png' %>" alt="host" />
         <div>
           <h5>Hosted by <%= listing.owner.username %></h5>
           <p>Verified Host · Hosting since 2026</p>
@@ -83,60 +79,29 @@
       <div>
         <hr />
         <h4>Leave a Review</h4>
-        <form
-          class="needs-validation"
-          novalidate
-          method="POST"
-          action="/listings/<%= listing._id %>/reviews"
-          id="review-form"
-        >
+        <form class="needs-validation" novalidate method="POST" action="/listings/<%= listing._id %>/reviews" id="review-form">
           <div class="form-row">
             <div style="margin-bottom: 5px" class="form-group">
-              <label
-                style="
+              <label style="
                   font-weight: 600 !important;
                   font-size: 16px;
                   margin-bottom: 0 !important;
-                "
-                >Rating</label
-              >
+                ">Rating</label>
               <div class="star-rating">
                 <% for (let i = 5; i >= 1; i--) { %>
-                <input
-                  type="radio"
-                  id="rating-<%= i %>"
-                  name="review[rating]"
-                  value="<%= i %>"
-                  required
-                />
+                <input type="radio" id="rating-<%= i %>" name="review[rating]" value="<%= i %>" required />
                 <label for="rating-<%= i %>" title="<%= i %> stars"></label>
                 <% } %>
               </div>
             </div>
             <div class="form-group">
-              <label
-                for="comment"
-                style="font-weight: 600 !important; font-size: 16px"
-                >Add a Comment</label
-              >
-              <textarea
-                style="margin: 10px 0px; border-radius: 9px; font-size: 14px"
-                class="form-control"
-                name="review[comment]"
-                id="comment"
-                cols="30"
-                rows="5"
-                placeholder="What should others know?"
-                required
-              ></textarea>
+              <label for="comment" style="font-weight: 600 !important; font-size: 16px">Add a Comment</label>
+              <textarea style="margin: 10px 0px; border-radius: 9px; font-size: 14px" class="form-control" name="review[comment]" id="comment" cols="30" rows="5" placeholder="What should others know?" required></textarea>
               <div class="valid-feedback">Comment Looks good!</div>
               <div class="invalid-feedback">Comment Mustn't be empty!</div>
             </div>
           </div>
-          <button
-            type="submit"
-            class="btn btn-warning"
-            style="
+          <button type="submit" class="btn btn-warning" style="
               background-color: #ffd814;
               border-color: #ffd814;
               border-radius: 20px;
@@ -149,8 +114,7 @@
               font-weight: 500;
               margin-top: 15px !important;
               margin-bottom: 25px;
-            "
-          >
+            ">
             Submit
           </button>
         </form>
@@ -159,78 +123,44 @@
       <hr />
       <div class="row d-flex justify-content-left">
         <div style="height: max-content; padding-bottom: 0; margin-bottom: 0">
-          <div
-            class="card shadow-0 border"
-            style="
+          <div class="card shadow-0 border" style="
               background-color: #f9f9f9;
               border-color: #e5e5e5;
               margin: 10px 0;
               margin-bottom: 25px;
               margin-top: 10px;
-            "
-          >
-            <div
-              class="cardBody card-body"
-              style="padding-bottom: 0 !important"
-            >
+            ">
+            <div class="cardBody card-body" style="padding-bottom: 0 !important">
               <div style="display: flex">
-                <pre
-                  style="
+                <pre style="
                     font-size: 14px;
                     display: flex;
                     align-items: center;
                     margin-left: 5px;
-                  "
-                ><i class="fa-solid fa-star"></i></pre>
-                <pre
-                  style="font-size: 17px; font-weight: 600; padding-left: 5px"
-                ><%=avgRating%><i class="bi bi-dot"></i><%=listing.reviews.length%> Reviews</pre>
+                  "><i class="fa-solid fa-star"></i></pre>
+                <pre style="font-size: 17px; font-weight: 600; padding-left: 5px"><%=avgRating%><i class="bi bi-dot"></i><%=listing.reviews.length%> Reviews</pre>
               </div>
               <% for (review of listing.reviews) { %>
               <div class="card border" style="padding: 10px">
                 <div class="card-body">
                   <div class="">
                     <div class="d-flex flex-row align-items-center">
-                      <img
-                        src="<%= review.author.profileUrl.replace('/upload/', '/upload/q_auto:low,w_25,h_25,c_fill/') %>"
-                        alt="avatar"
-                        width="25"
-                        height="25"
-                        style="border-radius: 10%"
-                      />
+                      <img src="<%= review.author.profileUrl.replace('/upload/', '/upload/q_auto:low,w_25,h_25,c_fill/') %>" alt="avatar" width="25" height="25" style="border-radius: 10%" />
                       <pre class="small mb-0 ms-2" style="overflow: hidden">
-<%=review.author.username%> </pre
-                      >
+<%=review.author.username%> </pre>
                       <div class="d-flex flex-row align-items-center">
                         <% for (let i=1;i<=review.rating;i++) { %>
-                        <i
-                          class="fa-solid fa-star fa-sm"
-                          style="color: #ffd43b"
-                        ></i>
+                        <i class="fa-solid fa-star fa-sm" style="color: #ffd43b"></i>
                         <% } %> <% for (let i=1;i<=5-review.rating;i++) { %>
-                        <i
-                          class="fa-regular fa-star fa-sm"
-                          style="color: #ffd43b"
-                        ></i>
+                        <i class="fa-regular fa-star fa-sm" style="color: #ffd43b"></i>
                         <% } %>
                       </div>
 
                       <div class="ms-auto" style="position: relative">
-                        <i
-                          class="fas fa-ellipsis-v"
-                          style="cursor: pointer"
-                          onclick="toggleDelete(this)"
-                        ></i>
+                        <i class="fas fa-ellipsis-v" style="cursor: pointer" onclick="toggleDelete(this)"></i>
 
-                        <form
-                          method="POST"
-                          action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE"
-                        >
-                          <button
-                            type="submit"
-                            class="btn btn-danger btn-sm d-none"
-                            style="position: absolute; right: 0; top: 20px"
-                          >
+                        <form method="POST" action="/listings/<%= listing._id %>/reviews/<%= review._id %>?_method=DELETE">
+                          <button type="submit" class="btn btn-danger btn-sm d-none" style="position: absolute; right: 0; top: 20px">
                             Remove
                           </button>
                         </form>
@@ -255,14 +185,8 @@
 
       <div class="similar-grid">
         <% for (let item of similarListings) { %>
-        <div
-          class="similar-card"
-          onclick="location.href='/listings/<%= item._id %>'"
-        >
-          <div
-            class="similar-image"
-            style="background-image: url('<%= item.image.url %>')"
-          ></div>
+        <div class="similar-card" onclick="location.href='/listings/<%= item._id %>'">
+          <div class="similar-image" style="background-image: url('<%= item.image.url %>')"></div>
 
           <div class="similar-info">
             <div class="similar-title"><%= item.title %></div>
@@ -273,7 +197,7 @@
         <% } %>
       </div>
       <% } %>
-      
+
     </div>
   </div>
 </div>
@@ -292,4 +216,5 @@
   }
 </script>
 
+<script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
 <script src="/javascript/map.js"></script>

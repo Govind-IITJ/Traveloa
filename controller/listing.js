@@ -173,6 +173,8 @@ module.exports.showListing = async (req, res) => {
   res.render("listings/show.ejs", {
     listing,
     similarListings,
+    coordinates: listing.geometry?.coordinates || null,
+    mapToken: process.env.MAP_TOKEN,
   });
 };
 
