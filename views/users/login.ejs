@@ -1,0 +1,67 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="auth-page">
+  <form
+    method="POST"
+    action="/login"
+    novalidate
+    class="auth-form needs-validation"
+  >
+    <h2 class="auth-title">Welcome back</h2>
+    <p class="auth-subtitle">Log in to continue exploring</p>
+
+    <!-- Username -->
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input
+        type="text"
+        class="form-control"
+        id="username"
+        name="username"
+        placeholder="Enter your username"
+        required
+      />
+      <div class="invalid-feedback">Please enter a valid username</div>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input
+        type="password"
+        class="form-control"
+        id="password"
+        name="password"
+        placeholder="Enter your password"
+        required
+      />
+      <div class="invalid-feedback">Please enter your password</div>
+    </div>
+
+    <!-- LOCAL LOGIN -->
+    <button type="submit" class="btn-auth">
+      Login
+    </button>
+
+    <!-- DIVIDER -->
+    <div class="auth-divider">
+      <span>or</span>
+    </div>
+
+    <!-- GOOGLE LOGIN -->
+    <a href="/auth/google" class="btn-google">
+      <img
+        src="https://developers.google.com/identity/images/g-logo.png"
+        alt="Google logo"
+        class="google-icon"
+      />
+      Continue with Google
+    </a>
+
+    <!-- FOOTER -->
+    <p class="auth-footer">
+      Don’t have an account?
+      <a href="/signup">Sign up</a>
+    </p>
+  </form>
+</div>

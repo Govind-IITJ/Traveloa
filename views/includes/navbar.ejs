@@ -1,0 +1,111 @@
+<nav class="navbar navbar-expand navbar-light border-bottom sticky-top">
+  <div class="navbor-box collapse navbar-collapse" id="navbarNavAltMarkup">
+    <!-- LOGO -->
+    <div class="navbar-nav">
+      <a
+        class="travelio-logo-items nav-link active d-flex align-items-center"
+        href="/listings"
+      >
+        <img
+          src="/images/logoImg.png"
+          alt="Travelio logo"
+          class="travelio-logoimg"
+        />
+        <span class="travelio-logo ms-1">Traveloa</span>
+      </a>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="navbar-nav ms-auto" id="search_bar">
+      <form action="/listings" class="search-form">
+        <span class="search-icon">📍</span>
+        <input
+          id="searchBox"
+          type="text"
+          name="searched"
+          placeholder="Where are you going?"
+          inputmode="search"
+          enterkeyhint="search"
+          autocomplete="off"
+        />
+        <button type="submit" tabindex="-1" aria-label="Search">
+          <div>
+            <i
+              class="fa-solid fa-magnifying-glass fa-sm search-icon2"
+              style="color: #ffffff"
+            ></i>
+          </div>
+        </button>
+      </form>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="navbar-nav ms-auto">
+      <a id="add" class="navbar_items" href="/listings/new">Add new listing</a>
+      <% if (!currUser) { %>
+      <a class="userlog" href="/login">Log in</a>
+      <% } else { %>
+      <a class="userlog" href="/logout">Logout</a>
+      <% } %>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const sb = document.getElementById("searchBox");
+  const setPlaceholder = () => {
+    const w = window.innerWidth;
+    if (w <= 600) {
+      sb.placeholder = "Explore";
+    } else if (w <= 900) {
+      sb.placeholder = "Where to?";
+    } else {
+      sb.placeholder = "Where are you going?";
+    }
+  };
+  setPlaceholder();
+  window.addEventListener("resize", setPlaceholder);
+</script>
+
+<script>
+  const addBtn = document.getElementById("add");
+
+  const setAddText = () => {
+    const w = window.innerWidth;
+
+    if (w <= 400) {
+      addBtn.textContent = "Add";
+    } else if (w <= 700) {
+      addBtn.textContent = "Create";
+    } else {
+      addBtn.textContent = "Add new listing";
+    }
+  };
+
+  setAddText();
+  window.addEventListener("resize", setAddText);
+</script>
+
+<script>
+  const icon = document.querySelector(".search-icon2");
+
+  const setIconSize = () => {
+    if (window.innerWidth <= 500) {
+      icon.classList.remove("fa-sm");
+      icon.classList.add("fa-xs");
+    } else {
+      icon.classList.remove("fa-xs");
+      icon.classList.add("fa-sm");
+    }
+  };
+
+  setIconSize();
+  window.addEventListener("resize", setIconSize);
+</script>
+
+
+<script>
+  function focusSearch() {
+    document.getElementById("searchBox").focus();
+  }
+</script>

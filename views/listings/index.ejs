@@ -1,0 +1,199 @@
+<% layout("/layouts/boilerplate") %>
+<div id="iconbar">
+  <div class="space"></div>
+  <div id="categories">
+    <div class="category" data-category="Trending">
+      <i class="fa-solid fa-fire"></i>
+      <span>Trending</span>
+    </div>
+
+    <div class="category" data-category="Beachfront">
+      <i class="fa-solid fa-umbrella-beach"></i>
+      <span>Beachfront</span>
+    </div>
+
+    <div class="category" data-category="Mountains">
+      <i class="fa-solid fa-mountain"></i>
+      <span>Mountains</span>
+    </div>
+
+    <div class="category" data-category="City Stays">
+      <i class="fa-solid fa-city"></i>
+      <span>City Stays</span>
+    </div>
+
+    <div class="category" data-category="Luxury">
+      <i class="fa-solid fa-gem"></i>
+      <span>Luxury</span>
+    </div>
+
+    <div class="category" data-category="Budget">
+      <i class="fa-solid fa-wallet"></i>
+      <span>Budget</span>
+    </div>
+
+    <div class="category" data-category="Cabins">
+      <i class="fa-solid fa-house-chimney"></i>
+      <span>Cabins</span>
+    </div>
+
+    <div class="category" data-category="Family Friendly">
+      <i class="fa-solid fa-people-roof"></i>
+      <span>Family Friendly</span>
+    </div>
+
+    <div class="category" data-category="Pet Friendly">
+      <i class="fa-solid fa-paw"></i>
+      <span>Pet Friendly</span>
+    </div>
+
+    <div class="category" data-category="Countryside">
+      <i class="fa-solid fa-tree"></i>
+      <span>Countryside</span>
+    </div>
+  </div>
+  <div class="space"></div>
+</div>
+
+<% if (searched && searched.length) { %>
+<% if (searchListings && searchListings.length) { %>
+<section id="search-results">
+  <!-- Heading -->
+  <div class="search-header">
+    <h3 class="search-title">
+      Search Results
+      <i class="fa-solid fa-angle-right search-title-icon"></i>
+    </h3>
+  </div>
+
+  <!-- Grid -->
+  <div class="search-grid">
+    <% for (let listing of searchListings) { %> <% let avgRating = 0; let sum =
+    0; let len = 0; if (listing.reviews && listing.reviews.length) { for (let
+    review of listing.reviews) { sum += review.rating; len++; } avgRating = sum
+    / len; } %>
+
+    <article
+      class="search-card"
+      onclick="location.href='/listings/<%= listing._id %>'"
+    >
+      <!-- Image -->
+      <div
+        class="search-image"
+        style="background-image: url('<%= listing.image.url %>')"
+      >
+        <div class="search-image-overlay">
+          <i class="fa-regular fa-heart search-heart fa-xl"></i>
+          <% if (avgRating >= 3.5) { %>
+          <span class="search-badge">Guest Favorite</span>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="search-info">
+        <div class="search-name"><%= listing.title %></div>
+        <div class="search-location"><%= listing.location %></div>
+        <div class="search-price">₹<%= listing.price %> · night</div>
+      </div>
+    </article>
+    <% } %>
+  </div>
+</section>
+
+<% } else { %>
+
+<section id="search-results">
+  <!-- Heading -->
+  <div class="search-header">
+    <h3 class="search-title">
+      Search Results
+      <i class="fa-solid fa-angle-right search-title-icon"></i>
+    </h3>
+  </div>
+
+  <p style="padding: 1rem; color: #666">
+    No listings found. Try a different search.
+  </p>
+</section>
+
+<% } %> 
+<% } %>
+
+<% for (let group of listingsByCategory) { %>
+    <% if (group.category && group.category !== "others" && group.category !== "") { %>
+
+<div
+  id="listing-content-<%= (group.category || 'others').replace(/\s+/g, '-') %>"
+  class="listing-content"
+>
+  <div style="display: inline; width: 100%; padding-left: 0.3rem">
+    <p
+      id="category_title"
+      style="
+        margin: 0;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+      "
+    >
+      <%= CATEGORY_TITLES[group.category] || group.category %>
+      <i
+        class="fa-solid fa-angle-right"
+        style="font-size: 13px; padding-top: 8px"
+      ></i>
+    </p>
+  </div>
+
+  <% for (let listing of group.listings) { %> <% let avgRating = 0; let sum=0;
+  let len=0; if (listing.reviews.length) { for (let review of listing.reviews) {
+  sum+=review.rating; len++; } avgRating=sum/len; }%>
+
+  <div
+    class="listing-box"
+    id="listing--<%= listing._id %>"
+    style="cursor: pointer"
+    onclick="location.href='/listings/<%= listing._id %>'"
+  >
+    <div
+      class="thumbnail"
+      style="background-image: url('<%= listing.image.url %>')"
+    >
+      <div id="image_text">
+        <i class="heart_icon fa-regular fa-heart fa-lg"></i>
+        <% if (avgRating>=3.5) { %>
+        <div id="guest">Guest Favorite</div>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="listing-info">
+      <div class="listing-text">
+        <div class="listing-name"><%= listing.title %></div>
+        <div class="channelname"><%= listing.location %></div>
+        <div class="listing-view">₹<%= listing.price %> · per night</div>
+      </div>
+    </div>
+  </div>
+  <% } %>
+</div>
+<% } %>
+<% } %>
+
+<script>
+  document.querySelectorAll(".category").forEach((category) => {
+    category.addEventListener("click", () => {
+      const cat = category.dataset.category.replace(/\s+/g, "-");
+      const target = document.getElementById(`listing-content-${cat}`);
+      if (!target) return;
+      const yOffset = -200;
+      const y =
+        target.getBoundingClientRect().top + window.pageYOffset + yOffset;
+      window.scrollTo({
+        top: y,
+        behavior: "smooth",
+      });
+    });
+  });
+</script>

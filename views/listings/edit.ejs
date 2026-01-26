@@ -1,0 +1,115 @@
+<% layout("/layouts/boilerplate") %>
+
+<div class="edit-page">
+  <form
+    method="POST"
+    action="/listings/<%= listing._id %>?_method=PUT"
+    class="edit-form needs-validation"
+    enctype="multipart/form-data"
+    novalidate
+  >
+    <!-- HEADER -->
+    <div class="edit-header">
+      <h2>Edit Listing</h2>
+      <p id="update">Update details to keep your listing fresh and accurate</p>
+    </div>
+
+    <!-- CURRENT IMAGE -->
+    <div class="current-image">
+      <p style="font-size: 18px">Current Image</p>
+      <img src="<%= resizedUrl %>" alt="Current listing image" />
+    </div>
+
+    <!-- FORM GRID -->
+    <div class="form-row">
+      <div class="form-group col-md-12">
+        <label style="font-size: 15px" for="title">Title</label>
+        <input
+          type="text"
+          class="form-control"
+          id="title"
+          name="title"
+          value="<%= listing.title %>"
+          required
+        />
+      </div>
+
+      <div class="form-group col-md-12">
+        <label style="font-size: 15px" for="description">Description</label>
+        <textarea
+          class="form-control"
+          id="description"
+          name="description"
+          rows="3"
+          required
+        >
+<%= listing.description %></textarea
+        >
+      </div>
+
+      <div class="form-group col-md-12">
+        <label style="font-size: 15px" for="image_url"
+          >Upload New Image (optional)</label
+        >
+        <input
+          type="file"
+          class="form-control file-input"
+          id="image_url"
+          name="url"
+        />
+      </div>
+
+      <div class="form-group col-md-12">
+        <label style="font-size: 15px" for="price">Price (per night)</label>
+        <input
+          type="number"
+          class="form-control"
+          id="price"
+          name="price"
+          value="<%= listing.price %>"
+          required
+        />
+      </div>
+
+      <div class="form-group col-md-12">
+        <label for="category">Category</label>
+        <select class="form-control" id="category" name="category">
+          <option value="" disabled selected>Select a category</option>
+          <% for (let cat of CATEGORY_ORDER) { %>
+          <option value="<%= cat %>"><%= CATEGORY_TITLES[cat] || cat %></option>
+          <% } %>
+        </select>
+      </div>
+
+      <div class="form-group col-md-12">
+        <label style="font-size: 15px" for="location">Location</label>
+        <input
+          type="text"
+          class="form-control"
+          id="location"
+          name="location"
+          value="<%= listing.location %>"
+          required
+        />
+      </div>
+
+      <div class="form-group col-md-12">
+        <label style="font-size: 15px" for="country">Country</label>
+        <input
+          type="text"
+          class="form-control"
+          id="country"
+          name="country"
+          value="<%= listing.country %>"
+          required
+        />
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="edit-actions">
+      <button type="submit" class="btn-save">Save Changes</button>
+      <a href="/listings/<%= listing._id %>" class="btn-cancel">Cancel</a>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,19 @@
+.flash-alert {
+  width: 35rem;
+}
+
+@media (max-width: 992px) {
+  .flash-alert {
+    width: 28rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .flash-alert {
+    width: 95%;
+    font-size: 0.9rem;
+  }
+  .flash-alert .btn-close {
+    transform: scale(0.9);
+  }
+}

@@ -1,0 +1,119 @@
+.edit-page {
+  max-width: 900px;
+  margin: 3rem auto;
+  padding: 0 1rem;
+}
+
+.edit-form {
+  background: linear-gradient(180deg, #ffffff, #fafafa);
+  padding: 2.5rem 3rem;
+  border-radius: 22px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08), 0 30px 60px rgba(0, 0, 0, 0.06);
+}
+
+.edit-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.edit-header h2 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.edit-header p {
+  font-size: 0.9rem;
+  color: #6b6b6b;
+}
+
+.current-image {
+  margin-bottom: 2rem;
+}
+
+.current-image p {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.current-image img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.form-control {
+  height: 52px;
+  font-size: 0.95rem;
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+
+textarea.form-control {
+  height: auto;
+  resize: none;
+}
+
+.file-input {
+  padding: 8px;
+}
+
+.edit-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 2.5rem;
+}
+
+.btn-save {
+  background: linear-gradient(135deg, #ff385c, #ff7a18);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  padding: 14px 36px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-save:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 56, 92, 0.35);
+}
+
+.btn-cancel {
+  text-decoration: none;
+  color: #555;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .edit-header, .current-image {
+    margin-bottom: 1rem;
+  }
+  #update {
+    font-size: 11px;
+  }
+  .edit-page {
+    margin-top: 1rem;
+  }
+  .edit-form {
+    padding: 2rem 1.5rem;
+  }
+
+  .edit-actions {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .btn-save {
+    width: 100%;
+  }
+
+  .current-image img {
+    aspect-ratio: 1.5;
+  }
+}

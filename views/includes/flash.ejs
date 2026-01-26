@@ -1,0 +1,35 @@
+<% if (success && success.length) { %>
+<div
+  class="alert alert-success alert-dismissible d-flex align-items-center justify-content-between position-relative mx-auto"
+  role="alert"
+  style="padding-top: 0rem; padding-bottom: 0rem"
+>
+  <span class="flex-grow-1 text-center"> <%= success %> </span>
+
+  <button
+    style="align-items: center; position: relative; padding: 0.5rem"
+    type="button"
+    class="btn-close ms-2"
+    data-bs-dismiss="alert"
+    aria-label="Close"
+  ></button>
+</div>
+<% } %>
+
+<% if (error && error.length) { %>
+<div
+  class="alert alert-danger alert-dismissible d-flex align-items-center justify-content-between position-relative mx-auto"
+  role="alert"
+  style="padding-top: 0rem; padding-bottom: 0rem"
+>
+  <span class="flex-grow-1 text-center"> <%= error %> </span>
+  
+  <button
+    style="align-items: center; position: relative; padding: 0.5rem"
+    type="button"
+    class="btn-close ms-2"
+    data-bs-dismiss="alert"
+    aria-label="Close"
+  ></button>
+</div>
+<% } %>
