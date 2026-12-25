@@ -1,0 +1,14 @@
+<nav class="navbar navbar-expand navbar-light border-bottom sticky-top land-navbar">
+  <div class="land-navbar-inner">
+    <a class="travelio-logo-items nav-link active d-flex align-items-center land-brand" href="/land">
+      <img src="/images/logoImg.png" alt="Traveloa logo" class="travelio-logoimg" />
+      <span class="travelio-logo ms-1">Traveloa</span>
+    </a>
+    <div class="land-nav-links" aria-label="Land marketplace">
+      <a class="<%= title === 'Browse land' ? 'active' : '' %>" href="/land">Explore plots</a>
+      <a class="<%= title === 'List your land' ? 'active' : '' %>" href="/land/submit">Sell land</a>
+      <a class="<%= title === 'Review listings' ? 'active' : '' %>" href="/land/staff">Staff review <small>DEMO</small></a>
+    </div>
+    <a class="land-nav-cta" href="/land/submit">List your land <span aria-hidden="true">+</span></a>
+  </div>
+</nav>

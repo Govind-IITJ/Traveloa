@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "plotwise.landDemo.v1";
+  var STORAGE_KEY = "traveloa.landDemo.v1";
   var memoryState = null;
   var sampleDate = "25 Dec 2026";
 
@@ -76,7 +76,7 @@
     link.href = "/land/" + encodeURIComponent(listing.id);
     link.setAttribute("aria-label", listing.title + " plot details");
     var art = listingArt(listing.art);
-    var badge = make("span", "card-status", "SIMULATED REVIEW");
+    var badge = make("span", "card-status", "SAMPLE · NOT VERIFIED");
     art.appendChild(badge);
     link.appendChild(art);
 
@@ -134,7 +134,23 @@
       render();
     });
     form.addEventListener("input", render);
-    form.addEventListener("change", render);
+    form.addEventListener("change", function () {
+      var selectedType = form.elements.type.value;
+      Array.prototype.forEach.call(document.querySelectorAll("[data-land-type-shortcut]"), function (button) {
+        var shortcutType = button.getAttribute("data-land-type-shortcut");
+        button.classList.toggle("active", shortcutType === selectedType);
+      });
+      render();
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-land-type-shortcut]"), function (button) {
+      button.addEventListener("click", function () {
+        form.elements.type.value = button.getAttribute("data-land-type-shortcut");
+        Array.prototype.forEach.call(document.querySelectorAll("[data-land-type-shortcut]"), function (other) {
+          other.classList.toggle("active", other === button);
+        });
+        render();
+      });
+    });
     render();
   }
 
@@ -355,7 +371,7 @@
 
     var reset = document.querySelector("[data-reset-demo]");
     reset.addEventListener("click", function () {
-      if (!window.confirm("Reset this browser's Plotwise sample listings and visit requests?")) return;
+      if (!window.confirm("Reset this browser's Traveloa land sample listings and visit requests?")) return;
       saveState(initialState());
       currentFilter = "pending_review";
       render();

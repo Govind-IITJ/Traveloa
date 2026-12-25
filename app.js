@@ -117,14 +117,14 @@ app.use("/auth", authRoutes);
 app.use("/", users);
 
 app.get("/", (req, res) => {
-  res.redirect("/land");
+  res.redirect(dbUrl ? "/listings" : "/land");
 });
 
 // 404 HANDLER
 
 app.use((req, res) => {
   req.flash("error", "Page Not Found");
-  res.redirect("/land");
+  res.redirect(dbUrl ? "/listings" : "/land");
 });
 
 // ERROR HANDLER

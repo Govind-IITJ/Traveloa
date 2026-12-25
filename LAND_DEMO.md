@@ -1,6 +1,6 @@
-# Plotwise land marketplace demo
+# Traveloa land marketplace demo
 
-This branch turns the Traveloa root page into a land marketplace concept at /land. The old /listings routes remain in place.
+This branch preserves the existing Traveloa stays experience when the original database is configured. The land marketplace is available at /land; the root falls back to /land only when no database URL is configured.
 
 ## Demo flows
 
@@ -12,13 +12,13 @@ This branch turns the Traveloa root page into a land marketplace concept at /lan
 
 ## Prototype boundaries
 
-The brand, properties, people and prices are fictional. Seller submissions, review actions and site visit requests are stored in the current browser's local storage only. They are not sent to the server or to staff. The staff screen is intentionally open and has no authentication. There is no document upload, actual due diligence, legal opinion, appointment booking, checkout, payment, registry process, or postal delivery. Do not enter real personal, property or document information.
+The properties, people and prices are fictional. Seller submissions, review actions and site visit requests are stored in the current browser's local storage only. They are not sent to the server or staff. The staff screen is open and has no authentication. There is no document upload, actual due diligence, legal opinion, appointment booking, checkout, payment, registry process, or postal delivery. Do not enter real personal, property or document information.
 
-The dated verification summary is a UI example and every check is marked as not reviewed. It is not a claim that any land or seller was verified.
+The dated verification summary is a UI example and every check is marked as not reviewed. It is not a claim that any land or seller was verified. The legacy Traveloa stay listing creation flow still needs MAP_TOKEN for Mapbox geocoding.
 
 ## Running locally
 
-Install dependencies and run npm start. PORT is respected. The demo pages do not need a MongoDB connection; database-backed legacy Traveloa routes still require the existing environment configuration.
+Install dependencies and run npm start. PORT is respected. The land demo does not need a MongoDB connection; the legacy Traveloa stays experience needs its existing environment configuration.
 
 ## Before using this as a real service
 

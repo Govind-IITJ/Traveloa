@@ -1,48 +1,38 @@
 <% layout("/layouts/land-demo") %>
-<section class="hero">
-  <div class="hero-copy">
-    <div class="eyebrow"><span class="eyebrow-line"></span> A clearer way to find land</div>
-    <h1>Find a place<br />to <em>put down roots.</em></h1>
-    <p class="hero-lede">Explore thoughtfully presented plots around Jaipur. Every card in this demo is fictional and its review status is simulated.</p>
-    <div class="hero-points">
-      <span><b>01</b> Browse with useful detail</span>
-      <span><b>02</b> Request a guided visit</span>
-      <span><b>03</b> Paperwork support, planned</span>
+<section class="land-page">
+  <div class="land-page-heading">
+    <div>
+      <div class="land-eyebrow"><i class="fa-solid fa-location-dot"></i> JAIPUR, RAJASTHAN · SAMPLE MARKET</div>
+      <h1>Explore land in Jaipur</h1>
+      <p>Browse plot details, compare asking prices, and request a site visit. Listings below are fictional examples.</p>
     </div>
+    <a class="land-sell-button" href="/land/submit"><i class="fa-solid fa-plus"></i> List your land</a>
   </div>
-  <div class="hero-visual" aria-label="Illustration of land plots and a Jaipur-inspired skyline" role="img">
-    <div class="sun"></div><div class="ridge ridge-back"></div><div class="ridge ridge-front"></div>
-    <div class="plot-lines"></div><div class="tree tree-one"></div><div class="tree tree-two"></div>
-    <div class="city-shape city-one"></div><div class="city-shape city-two"></div><div class="city-shape city-three"></div>
-    <div class="hero-visual-label"><span class="label-pin">⌖</span><span>JAIPUR<br /><b>THE PINK CITY</b></span></div>
-    <div class="visual-caption">Illustrative landscape · not a property photo</div>
-  </div>
-  <div class="hero-scroll" aria-hidden="true"><span></span> SCROLL TO EXPLORE</div>
-</section>
 
-<section class="browse-section" id="browse">
-  <div class="section-heading">
-    <div><div class="eyebrow"><span class="eyebrow-line"></span> THE COLLECTION</div><h2>Land that fits your next chapter.</h2></div>
-    <p>Compare the basics first. Ask for a site visit when something feels right.</p>
+  <div class="land-category-strip" aria-label="Filter by land type">
+    <button type="button" class="active" data-land-type-shortcut="all"><i class="fa-solid fa-map"></i><span>All plots</span></button>
+    <button type="button" data-land-type-shortcut="Residential"><i class="fa-solid fa-house"></i><span>Residential</span></button>
+    <button type="button" data-land-type-shortcut="Commercial"><i class="fa-solid fa-building"></i><span>Commercial</span></button>
+    <button type="button" data-land-type-shortcut="Agricultural"><i class="fa-solid fa-seedling"></i><span>Agricultural</span></button>
   </div>
-  <form class="filter-panel" data-land-filters>
-    <label class="search-field"><span class="field-icon" aria-hidden="true">⌕</span><span class="sr-only">Search locality or plot name</span><input type="search" name="q" placeholder="Search area or locality" autocomplete="off" /></label>
-    <label><span class="filter-label">CITY</span><select name="city"><option value="all">All cities</option><option value="Jaipur">Jaipur</option></select></label>
-    <label><span class="filter-label">LAND TYPE</span><select name="type"><option value="all">Any type</option><option value="Residential">Residential</option><option value="Commercial">Commercial</option><option value="Agricultural">Agricultural</option></select></label>
-    <label><span class="filter-label">MAX. PRICE</span><select name="maxPrice"><option value="all">Any budget</option><option value="6000000">Up to ₹60 lakh</option><option value="8000000">Up to ₹80 lakh</option><option value="10000000">Up to ₹1 crore</option><option value="15000000">Up to ₹1.5 crore</option></select></label>
-    <button class="filter-submit" type="submit" aria-label="Apply filters">↗</button>
+
+  <form class="land-filter-panel" data-land-filters>
+    <label class="land-search-box"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="sr-only">Search locality or plot name</span><input type="search" name="q" placeholder="Search by area or locality" autocomplete="off" /></label>
+    <label><span>CITY</span><select name="city"><option value="all">All cities</option><option value="Jaipur">Jaipur</option></select></label>
+    <label><span>LAND TYPE</span><select name="type"><option value="all">Any type</option><option value="Residential">Residential</option><option value="Commercial">Commercial</option><option value="Agricultural">Agricultural</option></select></label>
+    <label><span>MAX. PRICE</span><select name="maxPrice"><option value="all">Any budget</option><option value="6000000">Up to ₹60 lakh</option><option value="8000000">Up to ₹80 lakh</option><option value="10000000">Up to ₹1 crore</option><option value="15000000">Up to ₹1.5 crore</option></select></label>
+    <button class="land-search-button" type="submit">Search</button>
   </form>
-  <div class="results-meta"><p><strong data-listing-count>Loading sample plots…</strong> <span>· Jaipur, Rajasthan</span></p><span class="sort-note">Sample listings <i aria-hidden="true">⌄</i></span></div>
-  <div class="listing-grid" data-listing-grid aria-live="polite"></div>
-  <div class="empty-state" data-empty-state hidden><span class="empty-icon">⌕</span><h3>No sample plots match those filters.</h3><p>Try a different locality or a wider budget.</p></div>
-  <div class="sample-note"><span class="note-icon">i</span><p><strong>About these listings</strong> All locations, sizes and prices shown here are made-up demonstration data. A “reviewed” label only demonstrates the proposed workflow; it is not a real title check or legal assurance.</p></div>
-</section>
 
-<section class="how-section">
-  <div class="how-heading"><div class="eyebrow"><span class="eyebrow-line"></span> HOW IT SHOULD WORK</div><h2>Clear steps.<br /><em>Real people when needed.</em></h2></div>
-  <div class="how-steps">
-    <article><span class="step-no">01 / DISCOVER</span><h3>Find a plot</h3><p>Browse the location, size, asking price and the information available for each listing.</p></article>
-    <article><span class="step-no">02 / REVIEW</span><h3>People check the papers</h3><p>In the real service, staff and qualified lawyers would review seller documents before a listing goes live.</p></article>
-    <article><span class="step-no">03 / VISIT</span><h3>See the land yourself</h3><p>Request a site visit and speak with the team before making a purchase decision.</p></article>
+  <div class="land-results-heading">
+    <h2>Plots to explore</h2>
+    <p><strong data-listing-count>Loading sample plots…</strong> <span>· sample data</span></p>
   </div>
+  <div class="listing-grid" data-listing-grid aria-live="polite"></div>
+  <div class="empty-state" data-empty-state hidden><i class="fa-solid fa-magnifying-glass"></i><h3>No sample plots match those filters.</h3><p>Try a different locality or a wider budget.</p></div>
+
+  <aside class="land-demo-note">
+    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+    <p><strong>Prototype notice</strong> All locations, sizes and prices are fictional. “Simulated review” labels demonstrate a proposed workflow; they do not certify ownership, title or land records.</p>
+  </aside>
 </section>
