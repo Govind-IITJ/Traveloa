@@ -9,7 +9,7 @@ This is a **fictional sandbox**, not a real property brokerage, legal opinion, p
 | S03 Detail | Gallery, facts, review, map, fee estimate, mobile booking access | Coarse fictional location, not actual parcel |
 | S04 Gallery | Next/previous, keyboard, touch, zoom, thumbnails | No actual capture metadata |
 | S05 Saved | Server-backed saved properties | No optimistic toggle; delisted handling limited |
-| S06 Compare | Up to three saved properties in aligned table | Selection defaults to first three |
+| S06 Compare | Up to three saved properties in aligned table | Selection supports any three saved plots; no scoring |
 | S07 Review | Illustrative public findings and scope | No authentic signed review, PDF or expiry policy |
 | S08 Help | Searchable categories and support | No formal article approval/version workflow |
 | S09 Sign-in | Password visibility, safe return path, sandbox accounts separate | No live identity provider or MFA |
@@ -27,11 +27,11 @@ This is a **fictional sandbox**, not a real property brokerage, legal opinion, p
 | S21 Documents | Four required synthetic document types; sample text upload, access checks | No actual file scanning/object storage |
 | S22 Submit | Exact listing summary, four required docs, declaration, revision snapshot | No real legal mandate |
 | S23 Progress | Timeline/history, held revision resumes original review stage | No actual SLA or assignment deadlines |
-| S24 Enquiries | Offers, accept or decline | No counteroffers or offer expiration |
+| S24 Enquiries | Offers, accept or decline | Counteroffer flow implemented; offer expiration pending |
 | S25 Initiation | Verified sandbox account, exclusive reservation, funding rail | No waitlist |
 | S26 Token | Quote expiry, remaining price, explicit simulation | No external agreement/payment intent |
 | S27 Payment result | Success/failure retry, receipt; replay blocked | No external bank receipt |
-| S28 Purchase | Stage timeline, coordinator, funding, documents, appointment, handover | No comprehensive task ownership/SLAs |
+| S28 Purchase | Stage timeline, coordinator, funding, documents, appointment, handover | Blocker and resolution workflow; no comprehensive task ownership/SLAs |
 | S29 Loan | Cash/loan, preferred bank, contribution, plan reference, consent | No real bank application |
 | S30 Registration | Separate party confirmations, reschedule, registration evidence gate | No government office integration |
 | S31 Vault | Participant-scoped download of synthetic text files | No actual escrow, expiring storage URLs or versions |
@@ -45,14 +45,14 @@ This is a **fictional sandbox**, not a real property brokerage, legal opinion, p
 | S39 Publication | Dedicated review; maker/checker, consent, discrepancy blocking | No automatic review expiry |
 | S40 Transaction ops | Evidence-based consecutive transitions, two-party appointment confirmation | Simulated evidence still user-entered |
 | S41 Finance | Ledger, refund queue and export | No second finance approver or provider reconciliation |
-| S42 Support inbox | Ticket queue and reply/resolve | No SLA, escalation matrix or assignment |
+| S42 Support inbox | Ticket queue and reply/resolve | Assignment, priority, escalation and status filters; no timed SLA |
 | S43 Support thread | Customer-safe reply; reopened by new reply | No safe attachments |
 | S44 Admin | Suspend/activate, sandbox invitation record | No live invite delivery, MFA or dual approval |
 | S45 Policies | Version history snapshot, audit CSV, sandbox fee settings | No dual-approval rollout |
-| S46 Notifications | Server-persisted, mark-all-read, deep links | No email/SMS/push delivery or individual mark-read |
+| S46 Notifications | Server-persisted, read/unread filter, individual and all read, deep links | No email/SMS/push delivery |
 
 ## Contracts
 Core state transitions, JSON command aliases, scoped read APIs, request validation, CSRF, file-backed sandbox tests and Mongo option are implemented. Exact REST request/response examples, durable distributed transactions, full schema/index design, object storage, provider webhooks, outbox, independent approvals, production secrets/session management and launch-gate requirements are not complete. Do not enable live actions.
 
 ## Regression coverage
-Run `node tests/plotlane-contract.cjs`. This uses real registered Express handler functions, actual state transitions and file-backed store with a lightweight offline HTTP adapter (not a real HTTP server or real browser). It checks 54 screen route renders, 53 action checks, multiple access assertions, full seller review → public listing → buyer loan reservation → registration → handover, payment failure/retry and refund paths, messaging, visits, support, admin and scoped API calls.
+Run `node tests/plotlane-contract.cjs`. This uses real registered Express handler functions, actual state transitions and file-backed store with a lightweight offline HTTP adapter (not a real HTTP server or real browser). It checks 54 screen route renders, 60 action checks, multiple access assertions, full seller review → public listing → buyer loan reservation → registration → handover, payment failure/retry and refund paths, messaging, visits, support, admin and scoped API calls.

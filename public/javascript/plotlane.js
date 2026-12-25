@@ -35,3 +35,4 @@ document.querySelectorAll('.heart').forEach(b=>b.setAttribute('aria-label',b.que
 document.querySelectorAll('.mobile-nav a').forEach(a=>{if(a.getAttribute('href')===location.pathname)a.classList.add('active')});
 
 
+document.querySelectorAll('[data-compare]').forEach(form=>{const boxes=[...form.querySelectorAll('input[type=checkbox]')];const update=()=>{const chosen=boxes.filter(x=>x.checked);boxes.forEach(x=>{x.disabled=chosen.length>=3&&!x.checked});form.elements.ids.value=chosen.map(x=>x.value).join(',')};boxes.forEach(x=>x.addEventListener('change',update));update()})
