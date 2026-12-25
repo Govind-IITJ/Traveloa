@@ -140,7 +140,6 @@
     if (!resultsElement || !browseForm) return;
     var state = loadState();
     var search = String(browseSearch ? browseSearch.value : "").trim().toLowerCase();
-    var city = browseForm.elements.city.value;
     var type = browseForm.elements.type.value;
     var maxPrice = browseForm.elements.maxPrice.value;
     var sort = browseForm.elements.sort.value;
@@ -151,7 +150,6 @@
     listings = listings.filter(function (listing) {
       var words = (listing.title + " " + listing.locality + " " + listing.city).toLowerCase();
       return (!search || words.indexOf(search) !== -1) &&
-        (city === "all" || listing.city === city) &&
         (type === "all" || listing.type === type) &&
         (maxPrice === "all" || Number(listing.price) <= Number(maxPrice));
     });
