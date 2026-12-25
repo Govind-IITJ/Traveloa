@@ -21,7 +21,9 @@ const Listing = require("./models/listing");
 const Review = require("./models/review");
 const User = require("./models/user");
 
-require("./config/googleOauth");
+if (process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET) {
+  require("./config/googleOauth");
+}
 
 // VIEW ENGINE & MIDDLEWARE
 
@@ -37,32 +39,39 @@ app.use(express.static(path.join(__dirname, "public")));
 
 const dbUrl = process.env.ATLASDB_URL;
 
-mongoose
-  .connect(dbUrl)
-  .then(() => console.log("Connected to MongoDB"))
-  .catch((err) => {
-    console.log("MongoDB connection error");
-    console.log(err);
-  });
+if (dbUrl) {
+  mongoose
+    .connect(dbUrl)
+    .then(() => console.log("Connected to MongoDB"))
+    .catch((err) => {
+      console.log("MongoDB connection error");
+      console.log(err);
+    });
+} else {
+  console.log("ATLASDB_URL is not set; database-backed Traveloa features are disabled.");
+}
 
 // SESSION STORE
 
-const store = MongoStore.create({
-  mongoUrl: dbUrl,
-  crypto: {
-    secret: process.env.SESSION_SECRET,
-  },
-  touchAfter: 24 * 3600,
-});
+let store;
+if (dbUrl) {
+  store = MongoStore.create({
+    mongoUrl: dbUrl,
+    crypto: {
+      secret: process.env.SESSION_SECRET,
+    },
+    touchAfter: 24 * 3600,
+  });
 
-store.on("error", (err) => {
-  console.log("SESSION STORE ERROR", err);
-});
+  store.on("error", (err) => {
+    console.log("SESSION STORE ERROR", err);
+  });
+}
 
 const sessionOptions = {
-  store,
+  ...(store ? { store } : {}),
   name: "traveloa.sid",
-  secret: process.env.SESSION_SECRET,
+  secret: process.env.SESSION_SECRET || "local-demo-only-change-before-production",
   resave: false,
   saveUninitialized: false,
   cookie: {
@@ -95,25 +104,27 @@ app.use((req, res, next) => {
 
 // ROUTES
 
+const landRoutes = require("./routes/land");
 const listings = require("./routes/listing");
 const reviews = require("./routes/review");
 const users = require("./routes/user");
 const authRoutes = require("./routes/auth");
 
+app.use("/land", landRoutes);
 app.use("/listings", listings);
 app.use("/listings/:id/reviews", reviews);
 app.use("/auth", authRoutes);
 app.use("/", users);
 
 app.get("/", (req, res) => {
-  res.redirect("/listings");
+  res.redirect("/land");
 });
 
 // 404 HANDLER
 
 app.use((req, res) => {
   req.flash("error", "Page Not Found");
-  res.redirect("/listings");
+  res.redirect("/land");
 });
 
 // ERROR HANDLER
@@ -125,6 +136,7 @@ app.use((err, req, res, next) => {
 
 // SERVER
 
-app.listen(3000, "0.0.0.0", () => {
-  console.log("Server running on port 3000");
+const port = process.env.PORT || 3000;
+app.listen(port, "0.0.0.0", () => {
+  console.log("Server running on port " + port);
 });

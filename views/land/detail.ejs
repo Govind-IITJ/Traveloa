@@ -1,0 +1,32 @@
+<% layout("/layouts/land-demo") %>
+<div class="detail-page" data-detail-id="<%= listingId %>">
+  <a class="back-link" href="/land">← Back to plots</a>
+  <div class="detail-topline"><span class="eyebrow"><span class="eyebrow-line"></span> LAND LISTING · DEMO</span><span class="sample-pill"><span></span> FICTIONAL EXAMPLE</span></div>
+  <div class="detail-heading"><div><h1 data-detail-title>Loading plot…</h1><p class="detail-location"><span aria-hidden="true">⌖</span> <span data-detail-location></span></p></div><div class="detail-price-block"><span>ASKING PRICE · SAMPLE</span><strong data-detail-price></strong></div></div>
+  <div class="detail-layout">
+    <div class="detail-main">
+      <div class="detail-art" data-detail-art role="img" aria-label="Illustrative plot graphic"><span class="art-tag">ILLUSTRATION</span><div class="art-sun"></div><div class="art-ground"></div><div class="art-boundary"><span></span><span></span><span></span><span></span></div><div class="art-tree"></div><div class="art-road"></div><div class="art-art-caption">Concept illustration · not the actual site</div></div>
+      <div class="detail-facts">
+        <div><span>LAND AREA</span><strong data-detail-area></strong></div><div><span>LAND TYPE</span><strong data-detail-type></strong></div><div><span>ROAD ACCESS</span><strong data-detail-road></strong></div>
+      </div>
+      <section class="detail-section"><div class="section-kicker">THE LISTING</div><h2>A useful starting point.</h2><p data-detail-description></p><p class="muted-copy">This is sample listing copy. Plot boundaries, access, land use and all other details must be independently confirmed for any real transaction.</p></section>
+      <section class="verification-card">
+        <div class="verification-head"><div><div class="section-kicker">DOCUMENT REVIEW WORKFLOW</div><h2>What has been checked?</h2></div><span class="simulated-stamp">SIMULATED</span></div>
+        <p class="verification-alert"><span aria-hidden="true">!</span> No real land, owner, title, encumbrance, boundary or authority records were checked for this demo.</p>
+        <div class="verification-date">DEMO RECORD CREATED <strong data-detail-date></strong></div>
+        <div class="check-list" data-check-list></div>
+        <p class="tiny-note">A real listing should only be published after the company’s approved verification process and qualified legal review. This screen does not provide legal advice or certify ownership.</p>
+      </section>
+    </div>
+    <aside class="visit-card">
+      <div class="section-kicker">TAKE THE NEXT STEP</div><h2>Request a site visit</h2><p>Choose a preferred date and time window to preview the demo flow.</p>
+      <form data-visit-form>
+        <label for="visit-date">Preferred date</label><input id="visit-date" name="date" type="date" required />
+        <label for="visit-window">Time window</label><select id="visit-window" name="window" required><option value="">Choose a window</option><option>Morning · 9 am–12 pm</option><option>Afternoon · 12 pm–4 pm</option><option>Evening · 4 pm–6 pm</option></select>
+        <button class="button button-dark button-full" type="submit">Save demo request <span aria-hidden="true">↗</span></button>
+      </form>
+      <div class="inline-feedback" data-visit-feedback role="status" aria-live="polite"></div>
+      <p class="visit-disclaimer">This prototype does not contact a team or reserve an appointment. Do not enter private or contact information.</p>
+    </aside>
+  </div>
+</div>

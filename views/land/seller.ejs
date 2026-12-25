@@ -1,0 +1,25 @@
+<% layout("/layouts/land-demo") %>
+<section class="form-page">
+  <a class="back-link" href="/land">← Back to plots</a>
+  <div class="form-intro"><div class="eyebrow"><span class="eyebrow-line"></span> SELLER ONBOARDING · DEMO</div><h1>Start with the<br /><em>land itself.</em></h1><p>Share a few listing details. In a real service, our team would contact the seller and arrange a document review before the public listing is approved.</p></div>
+  <div class="form-layout">
+    <form class="seller-form" data-seller-form>
+      <div class="form-section-title"><span>01</span><div><h2>Plot details</h2><p>Use fictional details for this demo.</p></div></div>
+      <label for="plot-title">Listing title <span class="required">*</span></label><input id="plot-title" name="title" maxlength="72" placeholder="e.g. Residential plot near Ajmer Road" required />
+      <div class="two-fields"><div><label for="plot-city">City <span class="required">*</span></label><select id="plot-city" name="city" required><option value="">Choose city</option><option>Jaipur</option><option>Other (demo)</option></select></div><div><label for="plot-locality">Locality <span class="required">*</span></label><input id="plot-locality" name="locality" maxlength="60" placeholder="e.g. Jagatpura" required /></div></div>
+      <div class="two-fields"><div><label for="plot-type">Land type <span class="required">*</span></label><select id="plot-type" name="type" required><option value="">Choose type</option><option>Residential</option><option>Commercial</option><option>Agricultural</option></select></div><div><label for="plot-area">Area in sq yd <span class="required">*</span></label><input id="plot-area" name="area" type="number" min="1" max="1000000" step="1" placeholder="e.g. 200" required /></div></div>
+      <label for="plot-price">Asking price in rupees <span class="required">*</span></label><input id="plot-price" name="price" type="number" min="1" step="1000" placeholder="e.g. 7800000" required />
+      <label for="plot-road">Road access</label><select id="plot-road" name="road"><option>Not specified</option><option>Public road access (seller stated)</option><option>Access details to confirm</option></select>
+      <label for="plot-note">Short public note <span class="optional">OPTIONAL</span></label><textarea id="plot-note" name="note" maxlength="320" rows="3" placeholder="Keep it general. Do not enter names, phone numbers, exact coordinates or document details."></textarea>
+      <div class="review-gate"><span class="gate-icon">✓</span><p><strong>Nothing publishes automatically.</strong> A new submission is saved as <b>Pending review</b>. Staff must review it before it can appear in the browse page.</p></div>
+      <button type="submit" class="button button-dark button-full">Submit for demo review <span aria-hidden="true">↗</span></button>
+      <p class="form-privacy">This demo stores the sample submission in this browser only. It does not upload files or send the information to a company.</p>
+    </form>
+    <aside class="seller-aside">
+      <div class="aside-number">THE PROPOSED FLOW / 02</div><h3>People first.<br /><em>Then publish.</em></h3>
+      <ol class="seller-steps"><li><span>1</span><div><b>Submit the basics</b><p>Share a location, plot size and asking price.</p></div></li><li><span>2</span><div><b>Team follows up</b><p>In the real service, a field freelancer would meet the seller and collect the required papers securely.</p></div></li><li><span>3</span><div><b>Legal review</b><p>A qualified lawyer reviews the documents and records an outcome.</p></div></li><li><span>4</span><div><b>Listing decision</b><p>Staff approve, hold for more information, or reject before public display.</p></div></li></ol>
+      <div class="aside-warning"><b>Demo boundary</b><p>No real person is contacted, and no document upload or legal check happens here.</p></div>
+    </aside>
+  </div>
+  <div class="submission-success" data-submission-success role="status" aria-live="polite" hidden></div>
+</section>

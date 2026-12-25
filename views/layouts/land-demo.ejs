@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f5ee" />
+    <title><%= title %> · Plotwise demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/css/land-demo.css" />
+    <script defer src="/javascript/land-demo.js"></script>
+  </head>
+  <body>
+    <div class="demo-ribbon"><span class="ribbon-dot"></span> Interactive concept · sample data only · no real land has been verified</div>
+    <header class="site-header">
+      <a class="brand" href="/land" aria-label="Plotwise home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span>plotwise<span class="brand-period">.</span><small>LAND, WITH CLARITY</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/land" class="<%= title === 'Browse land' ? 'active' : '' %>">Explore</a>
+        <a href="/land/submit" class="<%= title === 'List your land' ? 'active' : '' %>">Sell land</a>
+        <a href="/land/staff" class="<%= title === 'Review listings' ? 'active' : '' %>">Staff review <span class="nav-demo">DEMO</span></a>
+      </nav>
+      <a class="header-cta" href="/land/submit">List a plot <span aria-hidden="true">↗</span></a>
+    </header>
+    <main><%- body %></main>
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="/land"><span class="brand-mark" aria-hidden="true">P</span><span>plotwise<span class="brand-period">.</span><small>LAND, WITH CLARITY</small></span></a>
+      <p>Concept prototype for a Jaipur land marketplace.</p>
+      <p class="footer-disclaimer">Fictional listings and simulated actions. No legal checks, appointments, payments, or transactions take place here.</p>
+    </footer>
+  </body>
+</html>
