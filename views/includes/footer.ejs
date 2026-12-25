@@ -1,3 +1,27 @@
+<% const landSite = typeof landMode !== "undefined" && landMode; %>
+<% if (landSite) { %>
+<footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-section footer-brand">
+      <h3 class="footer-title">Traveloa</h3>
+      <p class="footer-desc">Land, with clarity. Explore plots and get help through the purchase process.</p>
+    </div>
+    <div class="footer-section">
+      <h4 class="footer-heading">Explore</h4>
+      <div class="f-info-links">
+        <a href="/land">All plots</a>
+        <a href="/land?type=Residential">Residential land</a>
+        <a href="/land?type=Commercial">Commercial land</a>
+      </div>
+    </div>
+    <div class="footer-section">
+      <h4 class="footer-heading">For landowners</h4>
+      <div class="f-info-links"><a href="/land/submit">List your land</a></div>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="year"></span> Traveloa</div>
+</footer>
+<% } else { %>
 <footer class="site-footer">
   <div class="footer-container">
 
@@ -52,3 +76,8 @@
   document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
+
+<% } %>
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
