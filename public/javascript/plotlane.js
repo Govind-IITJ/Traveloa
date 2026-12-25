@@ -18,7 +18,7 @@ if(window.L)document.querySelectorAll('[data-map]').forEach(el=>{
     const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
     let failures=0;tiles.on('tileerror',()=>{if(++failures===5){map.remove();target.innerHTML=fallback}});
     const bounds=[];
-    for(const p of data){if(!Array.isArray(p.geo))continue;const marker=L.marker(p.geo).addTo(map);const popup=document.createElement('a');popup.href='/land/'+encodeURIComponent(p.id);popup.textContent=p.locality+' · '+p.price;marker.bindPopup(popup);marker.on('click',()=>{document.querySelectorAll('.mini-card').forEach(c=>c.classList.toggle('active',c.dataset.plotId===p.id));document.querySelector('.mini-card.active')?.scrollIntoView({block:'nearest',behavior:'smooth'})});bounds.push(p.geo)}
+    for(const p of data){if(!Array.isArray(p.geo))continue;const label=L.divIcon({className:'price-map-icon',html:p.price,iconSize:[76,28],iconAnchor:[38,14]});const marker=L.marker(p.geo,{icon:label,title:p.locality+' '+p.price}).addTo(map);const popup=document.createElement('a');popup.href='/land/'+encodeURIComponent(p.id);popup.textContent=p.locality+' · '+p.price;marker.bindPopup(popup);marker.on('click',()=>{document.querySelectorAll('.mini-card').forEach(c=>c.classList.toggle('active',c.dataset.plotId===p.id));document.querySelector('.mini-card.active')?.scrollIntoView({block:'nearest',behavior:'smooth'})});bounds.push(p.geo)}
     if(bounds.length>1)map.fitBounds(bounds,{padding:[24,24],maxZoom:13});
     else if(bounds.length===1)map.setView(bounds[0],13); const search=el.querySelector('[data-map-search]');if(search)search.onclick=()=>{const b=map.getBounds(),q=new URLSearchParams(location.search);q.set('bbox',[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].join(','));location.search=q.toString()};
   }catch{}
@@ -33,4 +33,5 @@ document.querySelectorAll('[data-select-photo]').forEach(btn=>btn.addEventListen
 document.querySelectorAll('input[type=password]').forEach(input=>{const b=document.createElement('button');b.type='button';b.className='password-toggle';b.textContent='Show';b.setAttribute('aria-label','Show password');b.onclick=()=>{const show=input.type==='password';input.type=show?'text':'password';b.textContent=show?'Hide':'Show';b.setAttribute('aria-label',show?'Hide password':'Show password')};input.parentNode.append(b)});
 document.querySelectorAll('.heart').forEach(b=>b.setAttribute('aria-label',b.querySelector('.fa-solid')?'Remove saved plot':'Save plot'));
 document.querySelectorAll('.mobile-nav a').forEach(a=>{if(a.getAttribute('href')===location.pathname)a.classList.add('active')});
+
 
