@@ -1,32 +1,41 @@
-<% layout("/layouts/land-demo") %>
-<section class="land-page">
-  <div class="land-page-heading">
-    <div>
-      <div class="land-eyebrow"><i class="fa-solid fa-location-dot"></i> JAIPUR, RAJASTHAN</div>
-      <h1>Explore land in Jaipur</h1>
-      <p>Find residential, commercial and agricultural plots around the city.</p>
+<% layout("/layouts/boilerplate") %>
+<section class="land-marketplace">
+  <div id="iconbar" class="land-iconbar">
+    <div class="space"></div>
+    <div id="categories" role="toolbar" aria-label="Land categories">
+      <button class="category active" type="button" data-land-type-shortcut="all" aria-pressed="true"><i class="fa-solid fa-compass"></i><span>Explore</span></button>
+      <button class="category" type="button" data-land-type-shortcut="Residential" aria-pressed="false"><i class="fa-solid fa-house"></i><span>Residential</span></button>
+      <button class="category" type="button" data-land-type-shortcut="Commercial" aria-pressed="false"><i class="fa-solid fa-city"></i><span>Commercial</span></button>
+      <button class="category" type="button" data-land-type-shortcut="Agricultural" aria-pressed="false"><i class="fa-solid fa-seedling"></i><span>Agricultural</span></button>
+      <button class="category" type="button" data-land-type-shortcut="saved" aria-pressed="false"><i class="fa-regular fa-heart"></i><span>Saved plots</span></button>
     </div>
-    <a class="land-sell-button" href="/land/submit">List your land <span aria-hidden="true">↗</span></a>
+    <div class="space"></div>
   </div>
 
-  <div class="land-category-strip" aria-label="Filter by land type">
-    <button type="button" class="active" data-land-type-shortcut="all"><i class="fa-solid fa-map"></i><span>All plots</span></button>
-    <button type="button" data-land-type-shortcut="Residential"><i class="fa-solid fa-house"></i><span>Residential</span></button>
-    <button type="button" data-land-type-shortcut="Commercial"><i class="fa-solid fa-building"></i><span>Commercial</span></button>
-    <button type="button" data-land-type-shortcut="Agricultural"><i class="fa-solid fa-seedling"></i><span>Agricultural</span></button>
+  <div class="land-home-head">
+    <div>
+      <p class="land-eyebrow"><i class="fa-solid fa-location-dot"></i> JAIPUR, RAJASTHAN</p>
+      <h1>Plots to explore</h1>
+    </div>
+    <a class="land-add-button" href="/land/submit">List your land <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
   </div>
 
-  <form class="land-filter-panel" data-land-filters>
-    <label><span>CITY</span><select name="city"><option value="all">All cities</option><option value="Jaipur">Jaipur</option></select></label>
-    <label><span>LAND TYPE</span><select name="type"><option value="all">Any type</option><option value="Residential">Residential</option><option value="Commercial">Commercial</option><option value="Agricultural">Agricultural</option></select></label>
-    <label><span>MAX. PRICE</span><select name="maxPrice"><option value="all">Any budget</option><option value="6000000">Up to ₹60 lakh</option><option value="8000000">Up to ₹80 lakh</option><option value="10000000">Up to ₹1 crore</option><option value="15000000">Up to ₹1.5 crore</option></select></label>
-    <button class="land-search-button" type="submit">Search</button>
+  <form class="land-filters" data-land-filters>
+    <label><span>City</span><select name="city"><option value="all">All cities</option><option value="Jaipur">Jaipur</option></select></label>
+    <label><span>Land type</span><select name="type"><option value="all">Any type</option><option value="Residential">Residential</option><option value="Commercial">Commercial</option><option value="Agricultural">Agricultural</option></select></label>
+    <label><span>Maximum price</span><select name="maxPrice"><option value="all">Any budget</option><option value="6000000">₹60 lakh</option><option value="8000000">₹80 lakh</option><option value="10000000">₹1 crore</option><option value="15000000">₹1.5 crore</option></select></label>
+    <label><span>Sort by</span><select name="sort"><option value="recommended">Recommended</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option><option value="area-desc">Largest first</option></select></label>
+    <button type="button" class="land-clear-button" data-clear-filters>Clear</button>
   </form>
 
-  <div class="land-results-heading">
-    <h2>Plots to explore</h2>
-    <p><strong data-listing-count>5 plots</strong></p>
+  <div class="land-results-line">
+    <h2 data-results-title>Trending plots <i class="fa-solid fa-angle-right"></i></h2>
+    <span data-listing-count></span>
   </div>
-  <div class="listing-grid" data-listing-grid aria-live="polite"></div>
-  <div class="empty-state" data-empty-state hidden><i class="fa-solid fa-magnifying-glass"></i><h3>No plots found.</h3><p>Try a different area or adjust your filters.</p></div>
+  <div class="land-results" data-listing-results aria-live="polite"></div>
+  <div class="land-empty" data-empty-state hidden>
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <h3>No plots found</h3>
+    <p>Change your search or filters to see more listings.</p>
+  </div>
 </section>

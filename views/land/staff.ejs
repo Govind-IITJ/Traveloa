@@ -1,9 +1,18 @@
-<% layout("/layouts/land-demo") %>
-<section class="staff-page">
-  <a class="back-link" href="/land">← Back to marketplace</a>
-  <div class="staff-head"><div><div class="eyebrow"><span class="eyebrow-line"></span> LISTING OPERATIONS</div><h1>Review every plot<br /><em>before it goes live.</em></h1><p>Review seller details, land information and site access before making a listing decision.</p></div></div>
+<% layout("/layouts/boilerplate") %>
+<section class="land-staff-page">
+  <div class="land-staff-heading">
+    <div><p class="land-eyebrow">TRAVELOA · LISTING OPERATIONS</p><h1>Review listings</h1><p>Review plot details before approving, holding or rejecting a listing.</p></div>
+    <a class="land-outline-button" href="/land"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> View marketplace</a>
+  </div>
   <div class="review-stats" data-review-stats></div>
-  <div class="review-toolbar"><div class="review-tabs" role="tablist" aria-label="Filter listings by review status"><button type="button" class="review-tab active" data-review-filter="pending_review">Pending <span data-count-pending>0</span></button><button type="button" class="review-tab" data-review-filter="on_hold">On hold <span data-count-hold>0</span></button><button type="button" class="review-tab" data-review-filter="rejected">Rejected <span data-count-rejected>0</span></button><button type="button" class="review-tab" data-review-filter="approved">Approved <span data-count-approved>0</span></button></div></div>
+  <div class="review-toolbar">
+    <div class="review-tabs" role="tablist" aria-label="Filter listings by status">
+      <button type="button" class="review-tab active" data-review-filter="pending_review">Pending <span data-count-pending>0</span></button>
+      <button type="button" class="review-tab" data-review-filter="on_hold">On hold <span data-count-hold>0</span></button>
+      <button type="button" class="review-tab" data-review-filter="rejected">Rejected <span data-count-rejected>0</span></button>
+      <button type="button" class="review-tab" data-review-filter="approved">Approved <span data-count-approved>0</span></button>
+    </div>
+  </div>
   <div class="review-list" data-review-list aria-live="polite"></div>
-  <div class="empty-state review-empty" data-review-empty hidden><span class="empty-icon">✓</span><h3>Nothing in this queue.</h3><p>Choose another review status.</p></div>
+  <div class="land-empty" data-review-empty hidden><i class="fa-regular fa-folder-open"></i><h3>Nothing in this queue</h3><p>Choose another status to see more listings.</p></div>
 </section>

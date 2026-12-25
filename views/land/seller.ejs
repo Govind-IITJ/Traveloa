@@ -1,23 +1,33 @@
-<% layout("/layouts/land-demo") %>
-<section class="form-page">
-  <a class="back-link" href="/land">← Back to plots</a>
-  <div class="form-intro"><div class="eyebrow"><span class="eyebrow-line"></span> FOR LANDOWNERS</div><h1>List your land.</h1><p>Share the plot details to begin the listing review.</p></div>
-  <div class="form-layout">
-    <form class="seller-form" data-seller-form>
-      <div class="form-section-title"><span>01</span><div><h2>Land details</h2><p>Add the information buyers need.</p></div></div>
-      <label for="plot-title">Listing title <span class="required">*</span></label><input id="plot-title" name="title" maxlength="72" placeholder="e.g. Residential plot near Ajmer Road" required />
-      <div class="two-fields"><div><label for="plot-city">City <span class="required">*</span></label><select id="plot-city" name="city" required><option value="">Choose city</option><option>Jaipur</option><option>Other</option></select></div><div><label for="plot-locality">Locality <span class="required">*</span></label><input id="plot-locality" name="locality" maxlength="60" placeholder="e.g. Jagatpura" required /></div></div>
-      <div class="two-fields"><div><label for="plot-type">Land type <span class="required">*</span></label><select id="plot-type" name="type" required><option value="">Choose type</option><option>Residential</option><option>Commercial</option><option>Agricultural</option></select></div><div><label for="plot-area">Area in sq yd <span class="required">*</span></label><input id="plot-area" name="area" type="number" min="1" max="1000000" step="1" placeholder="e.g. 200" required /></div></div>
-      <label for="plot-price">Asking price in rupees <span class="required">*</span></label><input id="plot-price" name="price" type="number" min="1" step="1000" placeholder="e.g. 7800000" required />
-      <label for="plot-road">Road access</label><select id="plot-road" name="road"><option>Not specified</option><option>Public road access (seller stated)</option><option>Access details to confirm</option></select>
-      <label for="plot-note">About the plot <span class="optional">OPTIONAL</span></label><textarea id="plot-note" name="note" maxlength="320" rows="3" placeholder="Share a little about the location, access or surroundings."></textarea>
-      <div class="review-gate"><span class="gate-icon">✓</span><p><strong>Every listing is reviewed before it is published.</strong> Our team will follow up about the documents and an on-site visit.</p></div>
-      <button type="submit" class="button button-dark button-full">Submit listing <span aria-hidden="true">↗</span></button>
+<% layout("/layouts/boilerplate") %>
+<section class="listing-page land-seller-page">
+  <div class="listing-form">
+    <form class="new_listing needs-validation" data-seller-form novalidate>
+      <h1 class="form-title">List your land</h1>
+      <p class="form-subtitle">Share your plot details to get started</p>
+      <div class="form-row">
+        <div class="form-group col-md-12"><label for="plot-title">Listing title</label><input type="text" class="form-control" id="plot-title" name="title" placeholder="Residential plot near Ajmer Road" required /><div class="invalid-feedback">Add a title for your plot.</div></div>
+        <div class="form-group col-md-12"><label for="plot-description">Description</label><textarea class="form-control" id="plot-description" name="note" rows="3" placeholder="Describe the plot and its surroundings." required></textarea><div class="invalid-feedback">Add a short description.</div></div>
+        <div class="form-group col-md-6"><label for="plot-city">City</label><input type="text" class="form-control" id="plot-city" name="city" value="Jaipur" required /></div>
+        <div class="form-group col-md-6"><label for="plot-locality">Locality</label><input type="text" class="form-control" id="plot-locality" name="locality" placeholder="Jagatpura" required /></div>
+        <div class="form-group col-md-6"><label for="plot-type">Land type</label><select class="form-control" id="plot-type" name="type" required><option value="" selected disabled>Choose a type</option><option>Residential</option><option>Commercial</option><option>Agricultural</option></select></div>
+        <div class="form-group col-md-6"><label for="plot-area">Land area (sq yd)</label><input type="number" class="form-control" id="plot-area" name="area" min="1" step="1" placeholder="200" required /></div>
+        <div class="form-group col-md-6"><label for="plot-price">Asking price (₹)</label><input type="number" class="form-control" id="plot-price" name="price" min="1" step="1000" placeholder="7800000" required /></div>
+        <div class="form-group col-md-6"><label for="plot-road">Road access</label><select class="form-control" id="plot-road" name="road"><option>Not specified</option><option>Public road access</option><option>Access details to confirm</option></select></div>
+        <div class="form-group col-md-12"><label for="plot-image">Plot photo URL</label><input type="url" class="form-control" id="plot-image" name="image" placeholder="https://..." data-preview-source /><small class="land-field-help">A clear photo helps buyers understand the location.</small></div>
+      </div>
+      <button type="submit" class="btn-submit">Submit listing</button>
+      <p class="land-form-feedback" data-submission-success role="status" aria-live="polite" hidden></p>
     </form>
-    <aside class="seller-aside">
-      <div class="aside-number">SELL WITH TRAVELOA</div><h3>People first.<br /><em>Then publish.</em></h3>
-      <ol class="seller-steps"><li><span>1</span><div><b>Share the details</b><p>Tell us the location, plot size and asking price.</p></div></li><li><span>2</span><div><b>Meet our field team</b><p>A local representative arranges an on-site visit and collects the required papers.</p></div></li><li><span>3</span><div><b>Legal review</b><p>Our lawyer reviews the land records with you.</p></div></li><li><span>4</span><div><b>Listing decision</b><p>Approved listings are added to the marketplace.</p></div></li></ol>
-    </aside>
   </div>
-  <div class="submission-success" data-submission-success role="status" aria-live="polite" hidden></div>
+  <aside class="listing-preview">
+    <div class="preview-card">
+      <div class="preview-image"><img data-preview-image src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Plot photo preview" /></div>
+      <h3>Your listing preview</h3>
+      <p class="preview-title" data-preview-title>Residential plot</p>
+      <p class="preview-price" data-preview-price>₹0</p>
+      <p class="preview-location" data-preview-location><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Jaipur</p>
+      <p class="preview-desc" data-preview-description>A clear, useful listing for buyers.</p>
+      <div class="preview-note">Traveloa reviews each listing before it appears.</div>
+    </div>
+  </aside>
 </section>

@@ -1,0 +1,204 @@
+/* Land marketplace additions using Traveloa's existing listing UI */
+.land-site .page-content>.container:has(.land-marketplace),
+.land-site .page-content>.container:has(.land-detail-page),
+.land-site .page-content>.container:has(.land-seller-page),
+.land-site .page-content>.container:has(.land-staff-page){
+  max-width:100%!important;padding:0!important
+}
+.land-site .navbar{z-index:1000}
+.land-site .navbor-box{padding-left:clamp(10px,3vw,55px);padding-right:clamp(10px,3vw,55px)}
+.land-nav-actions{align-items:center}
+.land-marketplace{width:100%;padding-bottom:3rem}
+.land-iconbar #categories{gap:24px}
+.land-iconbar .category{min-width:74px;padding:5px 10px 9px;border:0;border-bottom:2px solid transparent;background:transparent}
+.land-iconbar .category.active{color:#222;border-bottom-color:var(--accent)}
+.land-iconbar .category:hover{color:#222}
+.land-home-head{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:20px clamp(20px,4.5vw,72px) 14px}
+.land-eyebrow{margin:0 0 4px;color:#777;font-size:11px;font-weight:700;letter-spacing:.1em}
+.land-eyebrow i{margin-right:5px;color:var(--accent)}
+.land-home-head h1{margin:0;font-size:clamp(22px,2vw,29px);font-weight:600;letter-spacing:-.03em}
+.land-add-button,.land-outline-button{display:inline-flex;align-items:center;gap:9px;padding:10px 16px;border:0;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.land-add-button:hover{background:#e92f52;color:#fff}
+.land-add-button i{font-size:12px}
+.land-filters{display:grid;grid-template-columns:repeat(4,minmax(135px,1fr)) auto;align-items:center;gap:0;margin:16px clamp(20px,4.5vw,72px) 20px;padding:5px;border:1px solid #e2e2e2;border-radius:15px;background:#fff;box-shadow:0 3px 13px #0000000d}
+.land-filters label{display:flex;min-width:0;flex-direction:column;gap:2px;padding:6px 14px;border-right:1px solid #ededed}
+.land-filters label span{color:#777;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.land-filters select{width:100%;border:0;outline:0;background:transparent;color:#333;font-size:13px}
+.land-clear-button{height:38px;margin:0 5px;padding:0 12px;border:0;border-radius:999px;background:#f6f6f6;color:#555;font-size:12px;font-weight:600}
+.land-clear-button:hover{background:#eee}
+.land-results-line{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:8px clamp(20px,4.5vw,72px) 12px}
+.land-results-line h2{margin:0;font-size:22px;font-weight:550}
+.land-results-line h2 i{margin-left:2px;font-size:13px}
+.land-results-line>span{color:#777;font-size:12px}
+.land-results{width:100%}
+.land-listing-group{width:100%;margin:12px 0 22px}
+.land-group-heading{display:flex;align-items:center;justify-content:space-between;margin:0 clamp(20px,4.5vw,72px) 2px}
+.land-group-heading h3{margin:0;font-size:21px;font-weight:550}
+.land-group-heading a{color:#333;text-decoration:none;font-size:13px}
+.land-listing-row{margin-top:0!important;padding:0 clamp(20px,4.5vw,72px)!important;justify-content:flex-start!important;gap:clamp(14px,1.25vw,22px)!important}
+.land-listing-row .listing-box{width:calc((100% - 110px)/6);min-width:0}
+.land-listing-row .thumbnail{aspect-ratio:1/1;overflow:hidden;background:#f4f4f4}
+.land-listing-row .land-card-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.land-listing-row .listing-box:hover .land-card-image{transform:scale(1.04)}
+.land-listing-row .listing-info{margin-top:6px}
+.land-listing-row .listing-text{white-space:normal}
+.land-listing-row .listing-name{padding-left:3px;text-align:left;font-size:14px;font-weight:600;line-height:1.3}
+.land-listing-row .channelname,.land-listing-row .listing-view{padding-left:3px;font-size:12px;line-height:1.5}
+.land-listing-row .listing-view{color:#222;font-weight:600}
+.land-listing-row .heart_icon{position:absolute;z-index:2;top:10px;right:11px;display:grid;width:34px;height:34px;place-items:center;padding:0;border:0;border-radius:50%;background:#ffffff18;color:#fff;font-size:20px;text-shadow:0 1px 4px #0008}
+.land-listing-row .heart_icon:hover{transform:scale(1.08);background:#ffffff30}
+.land-listing-row .heart_icon.is-saved{color:#ff385c;text-shadow:0 1px 3px #fff}
+.land-card-area{display:inline}
+.land-empty{max-width:520px;margin:55px auto;padding:26px;text-align:center;color:#777}
+.land-empty>i{font-size:25px;color:var(--accent)}
+.land-empty h3{margin:12px 0 4px;color:#222;font-size:18px}
+.land-empty p{margin:0;font-size:13px}
+.land-detail-page{max-width:100%;padding:14px 18px 50px}
+.land-back-link{display:inline-flex;align-items:center;gap:8px;margin:6px clamp(12px,3vw,55px);color:#333;text-decoration:none;font-size:14px;font-weight:500}
+.land-back-link:hover{color:var(--accent)}
+.land-detail-content{margin-top:0!important}
+.land-detail-content .listing-card{width:min(860px,95%);margin:10px auto 28px}
+.land-detail-image{height:clamp(260px,38vw,470px)}
+.land-detail-image img{width:100%;height:100%;object-fit:cover}
+.land-detail-favorite{position:absolute;top:16px;right:17px;z-index:2;display:grid;width:42px;height:42px;place-items:center;border:0;border-radius:50%;background:#ffffffd9;color:#333;font-size:21px}
+.land-detail-favorite.is-saved{color:var(--accent)}
+.land-detail-heading{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.land-detail-heading .listing-title{margin:0}
+.land-share-button{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border:1px solid #ddd;border-radius:999px;background:#fff;color:#333;font-size:12px;font-weight:600}
+.land-share-button:hover{background:#f7f7f7}
+.land-detail-content .listing-tags{margin:9px 0 12px}
+.land-detail-content .category-badge{background:#fff1f3;color:#b12242}
+.land-detail-content .guest-badge{background:#f5f5f5;color:#444}
+.land-detail-content .listing-description{margin-top:12px}
+.land-detail-location{margin:12px 0 5px}
+.land-map-link{display:inline-flex;align-items:center;gap:7px;color:#555;font-size:13px}
+.land-map-link:hover{color:var(--accent)}
+.land-support-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:13px 0 20px}
+.land-support-steps>div{display:flex;min-height:120px;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border:1px solid #eee;border-radius:12px;background:#fff}
+.land-support-steps i{margin-bottom:4px;color:var(--accent);font-size:18px}
+.land-support-steps strong{font-size:13px}
+.land-support-steps span{color:#666;font-size:11px;line-height:1.45}
+.land-visit-panel{display:grid;grid-template-columns:1fr 1.15fr;gap:18px;margin:25px 0;padding:20px;border:1px solid #e8e8e8;border-radius:14px;background:#fafafa}
+.land-visit-panel h3{margin:0 0 5px;font-size:20px}
+.land-visit-panel p{margin:0;color:#777;font-size:12px;line-height:1.5}
+.land-visit-form{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px;align-items:end}
+.land-visit-form label{font-size:11px;font-weight:600}
+.land-visit-form input,.land-visit-form select{height:39px;min-width:0;padding:6px 9px;border:1px solid #ddd;border-radius:8px;background:#fff;font-size:12px}
+.land-visit-form button{grid-column:1/-1;margin-top:4px;padding:10px}
+.land-form-feedback{grid-column:1/-1!important;margin:0!important;color:#426b43!important;font-size:12px!important}
+.land-related-head{display:flex;align-items:center;justify-content:space-between}
+.land-related-head a{color:#333;text-decoration:none;font-size:13px}
+.land-detail-content .similar-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+.land-detail-content .similar-card{border:1px solid #eee;box-shadow:none}
+.land-detail-content .similar-image{height:120px}
+.land-seller-page{gap:20px;align-items:flex-start}
+.land-seller-page .listing-form{min-width:0;flex:1.35}
+.land-seller-page .new_listing{max-width:100%;margin:22px 0;padding:30px;border-radius:18px}
+.land-seller-page .form-title{font-size:28px}
+.land-seller-page .form-subtitle{margin-bottom:24px}
+.land-seller-page .form-group label{margin-bottom:5px;font-weight:600}
+.land-seller-page .form-row{row-gap:14px}
+.land-seller-page .listing-preview{min-width:280px;flex:.8;padding:22px 8px}
+.land-seller-page .preview-card{position:sticky;top:115px;padding:18px;border:1px solid #eee}
+.land-seller-page .preview-image{height:220px;position:relative;overflow:hidden;background:#f2f2f2}
+.land-seller-page .preview-image img{width:100%;height:100%;display:block;object-fit:cover}
+.land-seller-page .preview-card h3{font-size:17px}
+.land-field-help{color:#777;font-size:11px}
+.land-staff-page{max-width:1400px;margin:20px auto 55px;padding:0 24px}
+.land-staff-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
+.land-staff-heading h1{margin:3px 0 6px;font-size:30px;font-weight:600}
+.land-staff-heading p:last-child{margin:0;color:#777;font-size:13px}
+.land-outline-button{border:1px solid #ddd;background:#fff;color:#333}
+.land-outline-button:hover{background:#f6f6f6;color:#222}
+.land-staff-page .review-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.land-staff-page .stat-card{padding:15px;border:1px solid #e7e7e7;border-radius:12px;background:#fff}
+.land-staff-page .stat-card span{display:block;color:#777;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.land-staff-page .stat-card strong{display:block;margin-top:5px;color:#222;font-size:22px}
+.land-staff-page .review-toolbar{margin-top:20px;border-bottom:1px solid #e8e8e8}
+.land-staff-page .review-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.land-staff-page .review-tab{padding:9px 12px;border:0;border-bottom:2px solid transparent;background:#fff;color:#555;font-size:12px}
+.land-staff-page .review-tab.active{border-bottom-color:var(--accent);color:#222;font-weight:700}
+.land-staff-page .review-tab span{margin-left:5px;color:#777}
+.land-staff-page .review-list{display:grid;gap:12px;padding-top:16px}
+.land-staff-page .review-card{display:grid;grid-template-columns:120px 1fr;gap:15px;padding:15px;border:1px solid #e6e6e6;border-radius:13px;background:#fff}
+.land-staff-page .review-photo{width:120px;height:100px;object-fit:cover;border-radius:9px}
+.land-staff-page .review-main{min-width:0}
+.land-staff-page .review-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.land-staff-page .review-title{margin:0;font-size:16px;font-weight:650}
+.land-staff-page .review-subtitle{margin:4px 0 0;color:#777;font-size:11px}
+.land-staff-page .status-chip{padding:5px 8px;border-radius:999px;background:#f4f4f4;color:#555;font-size:9px;font-weight:700;text-transform:uppercase}
+.land-staff-page .status-chip.pending_review{background:#fff2d9;color:#805900}
+.land-staff-page .status-chip.on_hold{background:#f0f1f3;color:#555}
+.land-staff-page .status-chip.rejected{background:#fff0ef;color:#99534c}
+.land-staff-page .status-chip.approved{background:#edf4ed;color:#4d7251}
+.land-staff-page .review-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0;padding:11px;border-radius:8px;background:#f8f8f8}
+.land-staff-page .review-fields span{display:block;color:#888;font-size:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.land-staff-page .review-fields b{display:block;margin-top:3px;color:#444;font-size:11px}
+.land-staff-page .review-note{margin:0;color:#666;font-size:12px}
+.land-staff-page .review-actions{display:flex;gap:8px;margin-top:11px;padding-top:10px;border-top:1px solid #eee}
+.land-staff-page .review-action{min-height:32px;padding:0 12px;border:1px solid #ddd;border-radius:999px;background:#fff;color:#555;font-size:11px;font-weight:600}
+.land-staff-page .review-action.approve{border-color:var(--accent);background:var(--accent);color:#fff}
+.land-staff-page .review-action.reject{color:#99534c}
+@media(max-width:1100px){
+  .land-listing-row .listing-box{width:calc((100% - 3 * 16px)/4)}
+  .land-seller-page .listing-preview{min-width:250px}
+}
+@media(max-width:850px){
+  .land-site .navbor-box{padding:0 14px}
+  .land-site #search_bar{width:30vw}
+  .land-nav-actions .navbar_items{font-size:13px}
+  .land-home-head{margin-left:22px;margin-right:22px}
+  .land-filters{margin-left:22px;margin-right:22px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .land-filters label:nth-of-type(2){border-right:0}
+  .land-filters label:nth-of-type(3){border-top:1px solid #eee}
+  .land-filters label:nth-of-type(4){border-top:1px solid #eee;border-right:0}
+  .land-clear-button{height:34px}
+  .land-listing-row .listing-box{width:calc((100% - 2 * 12px)/3)}
+  .land-visit-panel{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  .land-site .navbar{height:68px}
+  .land-site .navbor-box{padding:0 7px}
+  .land-site #search_bar{width:auto;min-width:0;flex:1;margin:0 4px}
+  .land-site .land-nav-actions .navbar_items{display:none!important}
+  .land-site .land-nav-actions .userlog{font-size:12px;padding-inline:8px}
+  .land-iconbar .space{width:10px}
+  .land-iconbar #categories{gap:6px;padding:11px 0}
+  .land-iconbar .category{min-width:68px;font-size:10px}
+  .land-iconbar .category i{font-size:18px}
+  .land-home-head{margin:16px 15px 12px}
+  .land-home-head h1{font-size:23px}
+  .land-add-button{padding:8px 10px;font-size:11px}
+  .land-filters{margin:12px 15px 16px}
+  .land-results-line{margin:4px 15px 8px}
+  .land-listing-group{margin:10px 0 18px}
+  .land-group-heading{margin-left:15px;margin-right:15px}
+  .land-group-heading h3{font-size:18px}
+  .land-listing-row{padding:0 15px!important;gap:12px!important}
+  .land-listing-row .listing-box{width:calc((100% - 12px)/2)}
+  .land-listing-row .listing-name{font-size:12px}
+  .land-listing-row .channelname,.land-listing-row .listing-view{font-size:10px}
+  .land-detail-page{padding-left:0;padding-right:0}
+  .land-detail-content .listing-card{width:100%;max-width:100%;border-radius:0;margin:0}
+  .land-detail-image{height:280px}
+  .land-detail-content .listing-body{padding:18px}
+  .land-detail-heading{align-items:flex-start}
+  .land-detail-heading .listing-title{font-size:23px}
+  .land-share-button{padding:8px 10px;font-size:11px}
+  .land-support-steps{grid-template-columns:1fr}
+  .land-support-steps>div{min-height:0}
+  .land-visit-panel{padding:15px}
+  .land-visit-form{grid-template-columns:1fr}
+  .land-visit-form button{grid-column:auto}
+  .land-detail-content .similar-grid{grid-template-columns:1fr 1fr}
+  .land-seller-page{display:block}
+  .land-seller-page .new_listing{padding:24px 18px;margin:15px auto}
+  .land-seller-page .listing-preview{display:none}
+  .land-staff-page{margin-top:15px;padding:0 13px}
+  .land-staff-heading{align-items:flex-start;flex-direction:column}
+  .land-staff-page .review-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .land-staff-page .review-card{grid-template-columns:1fr}
+  .land-staff-page .review-photo{width:100%;height:150px}
+  .land-staff-page .review-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .land-staff-page .review-actions{flex-wrap:wrap}
+}

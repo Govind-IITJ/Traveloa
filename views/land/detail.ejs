@@ -1,37 +1,54 @@
-<% layout("/layouts/land-demo") %>
-<div class="detail-page" data-detail-id="<%= listingId %>">
-  <a class="back-link" href="/land">← Explore land</a>
-  <div class="detail-heading">
-    <div><div class="eyebrow"><span class="eyebrow-line"></span> LAND FOR SALE</div><h1 data-detail-title>Loading plot…</h1><p class="detail-location"><span aria-hidden="true">⌖</span> <span data-detail-location></span></p></div>
-    <div class="detail-price-block"><span>ASKING PRICE</span><strong data-detail-price></strong></div>
-  </div>
-  <div class="detail-layout">
-    <div class="detail-main">
-      <div class="detail-gallery"><img data-detail-image src="" alt="" /></div>
-      <div class="detail-facts">
-        <div><span>LAND AREA</span><strong data-detail-area></strong></div>
-        <div><span>LAND TYPE</span><strong data-detail-type></strong></div>
-        <div><span>ROAD ACCESS</span><strong data-detail-road></strong></div>
+<% layout("/layouts/boilerplate") %>
+<section class="land-detail-page" data-detail-id="<%= listingId %>">
+  <a class="land-back-link" href="/land"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to plots</a>
+  <div class="listing-content land-detail-content">
+    <article class="listing-card">
+      <div class="listing-image land-detail-image">
+        <img data-detail-image src="" alt="" />
+        <button class="land-detail-favorite" type="button" data-detail-favorite aria-label="Save plot" aria-pressed="false"><i class="fa-regular fa-heart" aria-hidden="true"></i></button>
+        <span class="price-badge" data-detail-price></span>
       </div>
-      <section class="detail-section"><div class="section-kicker">ABOUT THE PROPERTY</div><h2>Room to make it yours.</h2><p data-detail-description></p></section>
-      <section class="purchase-support">
-        <div class="section-kicker">FROM VISIT TO REGISTRY</div>
-        <h2>We’ll take care of the paperwork.</h2>
-        <div class="purchase-steps">
-          <div><span>01</span><strong>Visit the plot</strong><p>See the location and understand the boundaries.</p></div>
-          <div><span>02</span><strong>Review the papers</strong><p>Our legal team works through the required records.</p></div>
-          <div><span>03</span><strong>Complete registration</strong><p>We coordinate the final paperwork and delivery.</p></div>
+      <div class="listing-body">
+        <div class="land-detail-heading">
+          <div>
+            <h1 class="listing-title" data-detail-title></h1>
+            <div class="listing-tags"><span class="badge category-badge" data-detail-type></span><span class="badge guest-badge" data-detail-area></span></div>
+          </div>
+          <button class="land-share-button" type="button" data-share-listing><i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i> Share</button>
         </div>
-      </section>
-    </div>
-    <aside class="visit-card">
-      <div class="section-kicker">VIEW IN PERSON</div><h2>Request a site visit</h2><p>Choose a preferred date and time.</p>
-      <form data-visit-form>
-        <label for="visit-date">Preferred date</label><input id="visit-date" name="date" type="date" required />
-        <label for="visit-window">Time window</label><select id="visit-window" name="window" required><option value="">Choose a window</option><option>Morning · 9 am–12 pm</option><option>Afternoon · 12 pm–4 pm</option><option>Evening · 4 pm–6 pm</option></select>
-        <button class="button button-dark button-full" type="submit">Request a visit <span aria-hidden="true">↗</span></button>
-      </form>
-      <div class="inline-feedback" data-visit-feedback role="status" aria-live="polite"></div>
-    </aside>
+        <p class="listing-description" data-detail-description></p>
+
+        <hr />
+        <h4>Plot details</h4>
+        <div class="amenities" data-detail-facts></div>
+
+        <hr />
+        <h4>Where you’ll be</h4>
+        <p class="listing-location land-detail-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> <span data-detail-location></span></p>
+        <a class="land-map-link" data-map-link target="_blank" rel="noopener noreferrer">Open this area in Google Maps <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+
+        <hr />
+        <h4>Purchase support</h4>
+        <div class="land-support-steps">
+          <div><i class="fa-solid fa-person-walking" aria-hidden="true"></i><strong>Site visit</strong><span>See the plot with a local representative.</span></div>
+          <div><i class="fa-solid fa-file-signature" aria-hidden="true"></i><strong>Paperwork</strong><span>Our legal team supports the registry process.</span></div>
+          <div><i class="fa-solid fa-box" aria-hidden="true"></i><strong>Delivery</strong><span>Completed papers are sent to your address.</span></div>
+        </div>
+
+        <div class="land-visit-panel">
+          <div><p class="land-eyebrow">SEE IT IN PERSON</p><h3>Request a site visit</h3><p>Choose a date and a time that works for you.</p></div>
+          <form class="land-visit-form" data-visit-form>
+            <label for="visit-date">Preferred date</label><input id="visit-date" name="date" type="date" required />
+            <label for="visit-window">Time</label><select id="visit-window" name="window" required><option value="">Choose a time</option><option>Morning · 9 am–12 pm</option><option>Afternoon · 12 pm–4 pm</option><option>Evening · 4 pm–6 pm</option></select>
+            <button class="btn-submit" type="submit">Request a visit</button>
+          </form>
+          <p class="land-form-feedback" data-visit-feedback role="status" aria-live="polite"></p>
+        </div>
+
+        <hr />
+        <div class="land-related-head"><h4>Similar plots</h4><a href="/land">See all <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+        <div class="similar-grid" data-similar-listings></div>
+      </div>
+    </article>
   </div>
-</div>
+</section>
