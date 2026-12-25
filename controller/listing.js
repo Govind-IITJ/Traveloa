@@ -3,7 +3,7 @@ const ExpressError = require("../utils/ExpressError.js");
 const Listing = require("../models/listing.js");
 const mbxGeocoding = require("@mapbox/mapbox-sdk/services/geocoding");
 const mapToken = process.env.MAP_TOKEN;
-const geocodingClient = mbxGeocoding({ accessToken: mapToken });
+const geocodingClient = mapToken ? mbxGeocoding({ accessToken: mapToken }) : null;
 const mongoose = require("mongoose");
 
 const CATEGORY_ORDER = [
@@ -131,6 +131,9 @@ module.exports.addListing = async (req, res) => {
     category: category,
   });
   listing.owner = req.user._id;
+  if (!geocodingClient) {
+    throw new ExpressError(503, "Map geocoding is not configured for legacy Traveloa listings.");
+  }
   let response = await geocodingClient
     .forwardGeocode({
       query: req.body.location,
