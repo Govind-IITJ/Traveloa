@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><%= title %> · Plotlane</title>
+<link rel="icon" href="/plotlane-mark.svg"><link rel="stylesheet" href="/css/plotlane.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script defer src="/javascript/plotlane.js"></script></head>
+<body>
+<header class="header"><div class="nav">
+<a class="brand" href="/land"><img src="/plotlane-mark.svg" alt=""><span>plotlane<span class="accent">.</span></span></a>
+<form class="search" action="/land" method="get"><i class="fa-solid fa-magnifying-glass"></i><input name="q" value="<%= query %>" placeholder="Search plots and localities" aria-label="Search plots and localities"><button aria-label="Search"><i class="fa-solid fa-arrow-right"></i></button></form>
+<nav class="navlinks"><a href="/account/saved" title="Saved plots"><i class="fa-regular fa-heart"></i><span>Saved</span></a><a class="sellnav" href="/seller/listings/new"><span>Sell land</span></a><% if(user){ %><details class="account-menu"><summary><span class="avatar"><%= user.name.slice(0,1) %></span><span class="accountlabel"><%= user.name.split(' ')[0] %></span><i class="fa-solid fa-chevron-down"></i></summary><div class="dropdown"><a href="/account">My account</a><a href="/seller">Seller dashboard</a><a href="/account/messages">Messages</a><a href="/account/notifications">Notifications</a><a href="/account/settings">Settings</a><% if(staff){ %><a href="/ops">Operations console</a><% } %><a href="/sandbox">Switch sandbox account</a><form action="/action/logout" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><button>Log out</button></form></div></details><% } else { %><a class="btn primary login" href="/login">Log in</a><% } %></nav>
+</div></header>
+<% if(staffNav){ %><div class="staffshell"><aside class="sidebar"><span class="smallcaps">WORKSPACE</span><%- staffNav %></aside><main class="container staffmain"><% if(message){ %><div role="status" class="toast <%= message.type %>"><%= message.text %></div><% } %><%- body %></main></div><% } else { %><main class="container <%= wide?'wide':'' %>"><% if(message){ %><div role="status" class="toast <%= message.type %>"><%= message.text %></div><% } %><%- body %></main><% } %>
+<footer><div class="footer-inner"><div><a class="brand" href="/land"><img src="/plotlane-mark.svg" alt=""><span>plotlane<span class="accent">.</span></span></a><p>Land, with clarity.</p></div><div><a href="/land">Explore plots</a><a href="/seller/listings/new">Sell land</a><a href="/help">Help centre</a></div><div><a href="/account/support">Contact support</a><a href="/help/privacy">Privacy & terms</a><a href="/sandbox">Sandbox accounts</a></div><div class="footer-note">© 2026 Plotlane<br>Fictional inventory · No real payments</div></div></footer>
+<nav class="mobile-nav"><a href="/land"><i class="fa-solid fa-house"></i>Explore</a><a href="/account/saved"><i class="fa-regular fa-heart"></i>Saved</a><a href="/seller/listings/new"><i class="fa-solid fa-plus"></i>Sell</a><a href="/account/messages"><i class="fa-regular fa-comment"></i>Messages</a><a href="/account"><i class="fa-regular fa-user"></i>Account</a></nav>
+</body></html>
