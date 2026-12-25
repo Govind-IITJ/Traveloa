@@ -4,11 +4,16 @@
       <img src="/images/logoImg.png" alt="Traveloa logo" class="travelio-logoimg" />
       <span class="travelio-logo ms-1">Traveloa</span>
     </a>
+    <form class="land-header-search" action="/land" method="get" role="search">
+      <span class="land-search-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
+      <input type="search" name="q" data-land-search-input placeholder="Search plots or localities" autocomplete="off" />
+      <button type="submit" aria-label="Search plots"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+    </form>
     <div class="land-nav-links" aria-label="Land marketplace">
-      <a class="<%= title === 'Browse land' ? 'active' : '' %>" href="/land">Explore plots</a>
+      <a class="<%= title === 'Browse land' ? 'active' : '' %>" href="/land">Explore</a>
       <a class="<%= title === 'List your land' ? 'active' : '' %>" href="/land/submit">Sell land</a>
-      <a class="<%= title === 'Review listings' ? 'active' : '' %>" href="/land/staff">Staff review <small>DEMO</small></a>
+      <a class="<%= title === 'Review listings' ? 'active' : '' %>" href="/land/staff">Staff</a>
     </div>
-    <a class="land-nav-cta" href="/land/submit">List your land <span aria-hidden="true">+</span></a>
+    <a class="land-nav-cta" href="/land/submit">List your land <span aria-hidden="true">↗</span></a>
   </div>
 </nav>

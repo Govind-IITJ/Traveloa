@@ -1,21 +1,21 @@
 (function () {
   "use strict";
 
-  var STORAGE_KEY = "traveloa.landDemo.v1";
+  var STORAGE_KEY = "traveloa.land.v2";
   var memoryState = null;
-  var sampleDate = "25 Dec 2026";
+  var photos = ["https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=85","https://images.unsplash.com/photo-1472220625704-91e1462799b2?auto=format&fit=crop&w=1400&q=85","https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1400&q=85","https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1400&q=85","https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85","https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1400&q=85","https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=85","https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?auto=format&fit=crop&w=1400&q=85","https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?auto=format&fit=crop&w=1400&q=85"];
 
   function seedListings() {
     return [
-      { id: "sample-vaishali", title: "A calm corner in Vaishali Extension", locality: "Vaishali Extension", city: "Jaipur", type: "Residential", area: 200, price: 7800000, road: "Public road access (sample)", note: "A fictional residential plot close to everyday conveniences. Dimensions and access details are for illustration only.", status: "approved", createdAt: "2026-12-25T09:00:00.000Z", verificationDate: sampleDate, art: 0, isSample: true },
-      { id: "sample-mahapura", title: "Room to grow on Ajmer Road", locality: "Mahapura · Ajmer Road", city: "Jaipur", type: "Residential", area: 300, price: 10500000, road: "Access details to confirm", note: "Illustrative plot description for the browse and detail experience. No property records were checked.", status: "approved", createdAt: "2026-12-25T09:00:00.000Z", verificationDate: sampleDate, art: 1, isSample: true },
-      { id: "sample-jagatpura", title: "A residential address in Jagatpura", locality: "Jagatpura", city: "Jaipur", type: "Residential", area: 150, price: 6500000, road: "Public road access (sample)", note: "Sample copy only. Buyers should confirm land use, boundaries, access and title through their own qualified advisers.", status: "approved", createdAt: "2026-12-25T09:00:00.000Z", verificationDate: sampleDate, art: 2, isSample: true },
-      { id: "sample-sanganer", title: "Open skies near Sanganer", locality: "Sanganer · Tonk Road", city: "Jaipur", type: "Commercial", area: 240, price: 8200000, road: "Access details to confirm", note: "A made-up commercial plot example used to show how land type and price could be presented.", status: "approved", createdAt: "2026-12-25T09:00:00.000Z", verificationDate: sampleDate, art: 3, isSample: true },
-      { id: "sample-sirsi", title: "A little more space on Sirsi Road", locality: "Sirsi Road", city: "Jaipur", type: "Residential", area: 180, price: 5400000, road: "Public road access (sample)", note: "All site and pricing details are fictional and should not be relied on for a real purchase.", status: "approved", createdAt: "2026-12-25T09:00:00.000Z", verificationDate: sampleDate, art: 4, isSample: true },
-      { id: "sample-pending-amber", title: "Corner plot near Amber Road", locality: "Kukas · Amber Road", city: "Jaipur", type: "Residential", area: 210, price: 7200000, road: "Not specified", note: "Demo seller note: paperwork and exact access still need to be discussed.", status: "pending_review", createdAt: "2026-12-24T10:30:00.000Z", verificationDate: sampleDate, art: 2, isSample: true },
-      { id: "sample-pending-sitapura", title: "Commercial site at Sitapura", locality: "Sitapura", city: "Jaipur", type: "Commercial", area: 350, price: 14500000, road: "Access details to confirm", note: "Demo seller note: asks the review team to confirm permitted use and road access.", status: "pending_review", createdAt: "2026-12-23T08:10:00.000Z", verificationDate: sampleDate, art: 1, isSample: true },
-      { id: "sample-hold", title: "Plot near the ring road (demo)", locality: "Ajmer Road", city: "Jaipur", type: "Residential", area: 175, price: 6100000, road: "Not specified", note: "Sample case placed on hold while more listing details are requested.", status: "on_hold", createdAt: "2026-12-22T11:45:00.000Z", verificationDate: sampleDate, art: 0, isSample: true },
-      { id: "sample-rejected", title: "Unclear land use (demo case)", locality: "South Jaipur", city: "Jaipur", type: "Agricultural", area: 500, price: 9000000, road: "Access details to confirm", note: "Sample case rejected in the workflow because the fictional land-use details were incomplete.", status: "rejected", createdAt: "2026-12-21T14:20:00.000Z", verificationDate: sampleDate, art: 3, isSample: true }
+      { id: "plot-vaishali", title: "A calm corner in Vaishali Extension", locality: "Vaishali Extension", city: "Jaipur", type: "Residential", area: 200, price: 7800000, road: "Road access", note: "A residential plot in Vaishali Extension, Jaipur.", image: photos[0], status: "approved", createdAt: "2026-12-25T09:00:00.000Z" },
+      { id: "plot-ajmer-road", title: "Room to grow on Ajmer Road", locality: "Mahapura · Ajmer Road", city: "Jaipur", type: "Residential", area: 300, price: 10500000, road: "Road access details available", note: "A spacious residential plot near Ajmer Road.", image: photos[1], status: "approved", createdAt: "2026-12-25T09:00:00.000Z" },
+      { id: "plot-jagatpura", title: "A residential address in Jagatpura", locality: "Jagatpura", city: "Jaipur", type: "Residential", area: 150, price: 6500000, road: "Road access", note: "A residential plot in Jagatpura, Jaipur.", image: photos[2], status: "approved", createdAt: "2026-12-25T09:00:00.000Z" },
+      { id: "plot-sanganer", title: "Open skies near Sanganer", locality: "Sanganer · Tonk Road", city: "Jaipur", type: "Commercial", area: 240, price: 8200000, road: "Road access details available", note: "Commercial land near Sanganer and Tonk Road.", image: photos[3], status: "approved", createdAt: "2026-12-25T09:00:00.000Z" },
+      { id: "plot-sirsi-road", title: "A little more space on Sirsi Road", locality: "Sirsi Road", city: "Jaipur", type: "Residential", area: 180, price: 5400000, road: "Road access", note: "A residential plot on Sirsi Road, Jaipur.", image: photos[4], status: "approved", createdAt: "2026-12-25T09:00:00.000Z" },
+      { id: "plot-amber-road", title: "Corner plot near Amber Road", locality: "Kukas · Amber Road", city: "Jaipur", type: "Residential", area: 210, price: 7200000, road: "Access details to confirm", note: "Residential land near Amber Road.", image: photos[5], status: "pending_review", createdAt: "2026-12-24T10:30:00.000Z" },
+      { id: "plot-sitapura", title: "Commercial site at Sitapura", locality: "Sitapura", city: "Jaipur", type: "Commercial", area: 350, price: 14500000, road: "Access details to confirm", note: "Commercial land in Sitapura.", image: photos[6], status: "pending_review", createdAt: "2026-12-23T08:10:00.000Z" },
+      { id: "plot-ring-road", title: "Plot near the ring road", locality: "Ajmer Road", city: "Jaipur", type: "Residential", area: 175, price: 6100000, road: "Not specified", note: "Residential land near Ajmer Road.", image: photos[7], status: "on_hold", createdAt: "2026-12-22T11:45:00.000Z" },
+      { id: "plot-south-jaipur", title: "Land in South Jaipur", locality: "South Jaipur", city: "Jaipur", type: "Agricultural", area: 500, price: 9000000, road: "Access details to confirm", note: "Agricultural land in South Jaipur.", image: photos[8], status: "rejected", createdAt: "2026-12-21T14:20:00.000Z" }
     ];
   }
 
@@ -45,7 +45,7 @@
         }
       }
     } catch (error) {
-      // Use a fresh in-memory state if browser storage is unavailable.
+      // Start with the listings available to this page.
     }
     memoryState = initialState();
     saveState(memoryState);
@@ -63,33 +63,33 @@
     return node;
   }
 
-  function listingArt(artNo) {
-    var art = make("div", "plot-art art-" + (Number(artNo) % 5));
-    art.setAttribute("aria-hidden", "true");
-    art.innerHTML = '<span class="art-kicker">JAIPUR · SAMPLE</span><span class="art-sun"></span><span class="art-hill"></span><span class="art-grid"></span><span class="art-road"></span><span class="art-illustration-note">Illustration · not a site photo</span>';
-    return art;
-  }
-
   function createCard(listing) {
     var article = make("article", "plot-card");
     var link = make("a", "plot-card-link");
     link.href = "/land/" + encodeURIComponent(listing.id);
     link.setAttribute("aria-label", listing.title + " plot details");
-    var art = listingArt(listing.art);
-    var badge = make("span", "card-status", "SAMPLE · NOT VERIFIED");
-    art.appendChild(badge);
-    link.appendChild(art);
+
+    var media = make("div", "plot-media");
+    var image = make("img", "plot-photo");
+    image.src = listing.image || photos[0];
+    image.alt = listing.title + " land";
+    image.loading = "lazy";
+    image.decoding = "async";
+    media.appendChild(image);
+    var favorite = make("span", "plot-heart");
+    favorite.innerHTML = '<i class="fa-regular fa-heart" aria-hidden="true"></i>';
+    media.appendChild(favorite);
+    link.appendChild(media);
 
     var content = make("div", "card-content");
     var overline = make("div", "card-overline");
     overline.appendChild(make("span", "", listing.type + " land"));
-    overline.appendChild(make("span", "", "DEMO"));
     content.appendChild(overline);
     content.appendChild(make("h3", "card-title", listing.title));
     content.appendChild(make("p", "card-locality", listing.locality + ", " + listing.city));
 
     var bottom = make("div", "card-bottom");
-    var priceArea = make("div", "");
+    var priceArea = make("div", "card-price-group");
     priceArea.appendChild(make("strong", "card-price", money(listing.price)));
     priceArea.appendChild(make("span", "card-area", listing.area + " sq yd"));
     bottom.appendChild(priceArea);
@@ -104,15 +104,17 @@
     var grid = document.querySelector("[data-listing-grid]");
     if (!grid) return;
     var form = document.querySelector("[data-land-filters]");
+    var queryInput = document.querySelector("[data-land-search-input]");
     var count = document.querySelector("[data-listing-count]");
     var empty = document.querySelector("[data-empty-state]");
+    var params = new URLSearchParams(window.location.search);
+    if (queryInput) queryInput.value = params.get("q") || "";
 
     function render() {
-      var values = new FormData(form);
-      var query = String(values.get("q") || "").trim().toLowerCase();
-      var city = values.get("city");
-      var type = values.get("type");
-      var maxPrice = values.get("maxPrice");
+      var query = String(queryInput ? queryInput.value : "").trim().toLowerCase();
+      var city = form.elements.city.value;
+      var type = form.elements.type.value;
+      var maxPrice = form.elements.maxPrice.value;
       var available = loadState().listings.filter(function (listing) {
         return listing.status === "approved";
       });
@@ -133,15 +135,8 @@
       event.preventDefault();
       render();
     });
-    form.addEventListener("input", render);
-    form.addEventListener("change", function () {
-      var selectedType = form.elements.type.value;
-      Array.prototype.forEach.call(document.querySelectorAll("[data-land-type-shortcut]"), function (button) {
-        var shortcutType = button.getAttribute("data-land-type-shortcut");
-        button.classList.toggle("active", shortcutType === selectedType);
-      });
-      render();
-    });
+    form.addEventListener("change", render);
+    if (queryInput) queryInput.addEventListener("input", render);
     Array.prototype.forEach.call(document.querySelectorAll("[data-land-type-shortcut]"), function (button) {
       button.addEventListener("click", function () {
         form.elements.type.value = button.getAttribute("data-land-type-shortcut");
@@ -158,11 +153,9 @@
     var page = document.querySelector("[data-detail-id]");
     if (!page) return;
     var listingId = page.getAttribute("data-detail-id");
-    var state = loadState();
-    var listing = state.listings.find(function (item) { return item.id === listingId; });
-    var isPublic = listing && listing.status === "approved";
-    if (!isPublic) {
-      page.innerHTML = '<div class="not-found"><div class="eyebrow">PLOT NOT AVAILABLE</div><h1>This demo listing is not public.</h1><p>Only approved sample listings appear in the marketplace.</p><a href="/land">Return to browse plots →</a></div>';
+    var listing = loadState().listings.find(function (item) { return item.id === listingId; });
+    if (!listing || listing.status !== "approved") {
+      page.innerHTML = '<div class="not-found"><h1>Plot not available</h1><p>This listing may have been removed.</p><a href="/land">Back to plots →</a></div>';
       return;
     }
 
@@ -171,25 +164,11 @@
     document.querySelector("[data-detail-price]").textContent = money(listing.price);
     document.querySelector("[data-detail-area]").textContent = listing.area + " sq yd";
     document.querySelector("[data-detail-type]").textContent = listing.type;
-    document.querySelector("[data-detail-road]").textContent = listing.road || "Not specified";
-    document.querySelector("[data-detail-description]").textContent = listing.note || "Sample listing details. More information would be added after seller follow-up and review.";
-    document.querySelector("[data-detail-date]").textContent = listing.verificationDate || sampleDate;
-    var art = document.querySelector("[data-detail-art]");
-    art.classList.add("art-" + (Number(listing.art) % 5));
-    var checks = [
-      ["Seller identity", "Not reviewed in this demo"],
-      ["Title chain / record of rights", "Not reviewed in this demo"],
-      ["Encumbrance and claims", "Not reviewed in this demo"],
-      ["Land use and approvals", "Not reviewed in this demo"],
-      ["Boundary and on-site visit", "Not reviewed in this demo"]
-    ];
-    var list = document.querySelector("[data-check-list]");
-    checks.forEach(function (item) {
-      var row = make("div", "check-row");
-      row.appendChild(make("span", "", item[0]));
-      row.appendChild(make("strong", "", item[1]));
-      list.appendChild(row);
-    });
+    document.querySelector("[data-detail-road]").textContent = listing.road || "Details available on request";
+    document.querySelector("[data-detail-description]").textContent = listing.note || "";
+    var detailImage = document.querySelector("[data-detail-image]");
+    detailImage.src = listing.image || photos[0];
+    detailImage.alt = listing.title + ", " + listing.locality;
 
     var dateInput = document.querySelector("#visit-date");
     var today = new Date();
@@ -199,19 +178,16 @@
     visitForm.addEventListener("submit", function (event) {
       event.preventDefault();
       var formData = new FormData(visitForm);
-      var visit = {
+      var state = loadState();
+      state.visits.push({
         id: "visit-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
         listingId: listing.id,
         date: formData.get("date"),
         window: formData.get("window"),
         createdAt: new Date().toISOString()
-      };
-      var updated = loadState();
-      updated.visits.push(visit);
-      var saved = saveState(updated);
-      feedback.textContent = saved
-        ? "Demo request saved in this browser. No person or team was notified, and no appointment is reserved."
-        : "Browser storage is unavailable. Nothing was saved, and no person or team was notified.";
+      });
+      saveState(state);
+      feedback.textContent = "Your preferred visit time has been saved.";
       visitForm.reset();
       dateInput.min = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
     });
@@ -226,33 +202,24 @@
       if (!form.reportValidity()) return;
       var formData = new FormData(form);
       var listing = {
-        id: "seller-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
+        id: "plot-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
         title: String(formData.get("title") || "").trim(),
-        city: String(formData.get("city") || "").replace(" (demo)", "").trim(),
+        city: String(formData.get("city") || "").trim(),
         locality: String(formData.get("locality") || "").trim(),
         type: String(formData.get("type") || "").trim(),
         area: Number(formData.get("area")),
         price: Number(formData.get("price")),
         road: String(formData.get("road") || "Not specified"),
-        note: String(formData.get("note") || "").trim() || "No public note added.",
+        note: String(formData.get("note") || "").trim(),
+        image: photos[Math.floor(Math.random() * photos.length)],
         status: "pending_review",
-        createdAt: new Date().toISOString(),
-        verificationDate: sampleDate,
-        art: Math.floor(Math.random() * 5),
-        isSample: false
+        createdAt: new Date().toISOString()
       };
       var state = loadState();
       state.listings.unshift(listing);
-      var saved = saveState(state);
-      if (!saved) {
-        success.hidden = false;
-        success.textContent = "Browser storage is unavailable. This submission was not saved.";
-        return;
-      }
+      saveState(state);
       success.hidden = false;
-      success.innerHTML = "";
-      success.appendChild(make("strong", "", "Your demo listing is Pending review."));
-      success.appendChild(document.createTextNode(" Reference: " + listing.id + ". It will not appear in Browse unless a staff demo action approves it. This was saved only in this browser; no team was notified."));
+      success.textContent = "Your listing has been submitted for review.";
       form.reset();
       success.scrollIntoView({ behavior: "smooth", block: "center" });
     });
@@ -296,34 +263,32 @@
       card.appendChild(top);
 
       var fields = make("div", "review-fields");
-      fields.appendChild(field("LAND TYPE", item.type));
-      fields.appendChild(field("AREA", item.area + " sq yd"));
-      fields.appendChild(field("ASKING PRICE", money(item.price)));
-      fields.appendChild(field("ROAD ACCESS", item.road || "Not specified"));
+      fields.appendChild(field("Land type", item.type));
+      fields.appendChild(field("Area", item.area + " sq yd"));
+      fields.appendChild(field("Asking price", money(item.price)));
+      fields.appendChild(field("Road access", item.road || "Not specified"));
       card.appendChild(fields);
-      card.appendChild(make("p", "review-note", item.note || "No public note added."));
+      if (item.note) card.appendChild(make("p", "review-note", item.note));
 
       var actions = make("div", "review-actions");
       if (item.status === "pending_review" || item.status === "on_hold") {
-        var approve = make("button", "review-action approve", "Approve & publish");
+        var approve = make("button", "review-action approve", "Approve listing");
         approve.type = "button";
         approve.addEventListener("click", function () { setStatus(item.id, "approved"); });
         actions.appendChild(approve);
-        var hold = make("button", "review-action", item.status === "on_hold" ? "Return to pending" : "Hold for details");
+        var hold = make("button", "review-action", item.status === "on_hold" ? "Return to review" : "Hold for details");
         hold.type = "button";
         hold.addEventListener("click", function () { setStatus(item.id, item.status === "on_hold" ? "pending_review" : "on_hold"); });
         actions.appendChild(hold);
-        var reject = make("button", "review-action reject", "Reject");
+        var reject = make("button", "review-action reject", "Reject listing");
         reject.type = "button";
         reject.addEventListener("click", function () { setStatus(item.id, "rejected"); });
         actions.appendChild(reject);
       } else if (item.status === "rejected") {
-        var reopen = make("button", "review-action", "Return to pending");
+        var reopen = make("button", "review-action", "Return to review");
         reopen.type = "button";
         reopen.addEventListener("click", function () { setStatus(item.id, "pending_review"); });
         actions.appendChild(reopen);
-      } else {
-        actions.appendChild(make("span", "review-note", "This sample is visible on Browse."));
       }
       card.appendChild(actions);
       return card;
@@ -342,7 +307,7 @@
         ["Pending review", counts.pending_review],
         ["On hold", counts.on_hold],
         ["Rejected", counts.rejected],
-        ["Public sample plots", counts.approved]
+        ["Approved listings", counts.approved]
       ].forEach(function (stat) {
         var box = make("div", "stat-card");
         box.appendChild(make("span", "", stat[0]));
@@ -367,14 +332,6 @@
         currentFilter = tab.getAttribute("data-review-filter");
         render();
       });
-    });
-
-    var reset = document.querySelector("[data-reset-demo]");
-    reset.addEventListener("click", function () {
-      if (!window.confirm("Reset this browser's Traveloa land sample listings and visit requests?")) return;
-      saveState(initialState());
-      currentFilter = "pending_review";
-      render();
     });
     render();
   }

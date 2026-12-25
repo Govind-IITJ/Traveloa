@@ -2,11 +2,11 @@
 <section class="land-page">
   <div class="land-page-heading">
     <div>
-      <div class="land-eyebrow"><i class="fa-solid fa-location-dot"></i> JAIPUR, RAJASTHAN · SAMPLE MARKET</div>
+      <div class="land-eyebrow"><i class="fa-solid fa-location-dot"></i> JAIPUR, RAJASTHAN</div>
       <h1>Explore land in Jaipur</h1>
-      <p>Browse plot details, compare asking prices, and request a site visit. Listings below are fictional examples.</p>
+      <p>Find residential, commercial and agricultural plots around the city.</p>
     </div>
-    <a class="land-sell-button" href="/land/submit"><i class="fa-solid fa-plus"></i> List your land</a>
+    <a class="land-sell-button" href="/land/submit">List your land <span aria-hidden="true">↗</span></a>
   </div>
 
   <div class="land-category-strip" aria-label="Filter by land type">
@@ -17,7 +17,6 @@
   </div>
 
   <form class="land-filter-panel" data-land-filters>
-    <label class="land-search-box"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span class="sr-only">Search locality or plot name</span><input type="search" name="q" placeholder="Search by area or locality" autocomplete="off" /></label>
     <label><span>CITY</span><select name="city"><option value="all">All cities</option><option value="Jaipur">Jaipur</option></select></label>
     <label><span>LAND TYPE</span><select name="type"><option value="all">Any type</option><option value="Residential">Residential</option><option value="Commercial">Commercial</option><option value="Agricultural">Agricultural</option></select></label>
     <label><span>MAX. PRICE</span><select name="maxPrice"><option value="all">Any budget</option><option value="6000000">Up to ₹60 lakh</option><option value="8000000">Up to ₹80 lakh</option><option value="10000000">Up to ₹1 crore</option><option value="15000000">Up to ₹1.5 crore</option></select></label>
@@ -26,13 +25,8 @@
 
   <div class="land-results-heading">
     <h2>Plots to explore</h2>
-    <p><strong data-listing-count>Loading sample plots…</strong> <span>· sample data</span></p>
+    <p><strong data-listing-count>5 plots</strong></p>
   </div>
   <div class="listing-grid" data-listing-grid aria-live="polite"></div>
-  <div class="empty-state" data-empty-state hidden><i class="fa-solid fa-magnifying-glass"></i><h3>No sample plots match those filters.</h3><p>Try a different locality or a wider budget.</p></div>
-
-  <aside class="land-demo-note">
-    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-    <p><strong>Prototype notice</strong> All locations, sizes and prices are fictional. “Simulated review” labels demonstrate a proposed workflow; they do not certify ownership, title or land records.</p>
-  </aside>
+  <div class="empty-state" data-empty-state hidden><i class="fa-solid fa-magnifying-glass"></i><h3>No plots found.</h3><p>Try a different area or adjust your filters.</p></div>
 </section>
