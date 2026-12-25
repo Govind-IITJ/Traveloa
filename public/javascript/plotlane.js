@@ -18,8 +18,19 @@ if(window.L)document.querySelectorAll('[data-map]').forEach(el=>{
     const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:17,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
     let failures=0;tiles.on('tileerror',()=>{if(++failures===5){map.remove();target.innerHTML=fallback}});
     const bounds=[];
-    for(const p of data){if(!Array.isArray(p.geo))continue;const marker=L.marker(p.geo).addTo(map);const popup=document.createElement('a');popup.href='/land/'+encodeURIComponent(p.id);popup.textContent=p.locality+' · '+p.price;marker.bindPopup(popup);bounds.push(p.geo)}
+    for(const p of data){if(!Array.isArray(p.geo))continue;const marker=L.marker(p.geo).addTo(map);const popup=document.createElement('a');popup.href='/land/'+encodeURIComponent(p.id);popup.textContent=p.locality+' · '+p.price;marker.bindPopup(popup);marker.on('click',()=>{document.querySelectorAll('.mini-card').forEach(c=>c.classList.toggle('active',c.dataset.plotId===p.id));document.querySelector('.mini-card.active')?.scrollIntoView({block:'nearest',behavior:'smooth'})});bounds.push(p.geo)}
     if(bounds.length>1)map.fitBounds(bounds,{padding:[24,24],maxZoom:13});
-    else if(bounds.length===1)map.setView(bounds[0],13);
+    else if(bounds.length===1)map.setView(bounds[0],13); const search=el.querySelector('[data-map-search]');if(search)search.onclick=()=>{const b=map.getBounds(),q=new URLSearchParams(location.search);q.set('bbox',[b.getWest(),b.getSouth(),b.getEast(),b.getNorth()].join(','));location.search=q.toString()};
   }catch{}
 });
+document.querySelectorAll('[data-gallery]').forEach(view=>{
+  const slides=[...view.querySelectorAll('.gallery-slide')], thumbs=[...view.querySelectorAll('[data-gallery-index]')];let i=0,start=0;
+  const show=n=>{i=(n+slides.length)%slides.length;slides.forEach((s,j)=>{s.hidden=i!==j;s.classList.remove('zoomed')});thumbs.forEach((s,j)=>{s.classList.toggle('active',j===i);s.setAttribute('aria-pressed',String(j===i))});view.querySelector('[data-gallery-count]').textContent=(i+1)+' / '+slides.length};
+  view.querySelector('[data-gallery-prev]').onclick=()=>show(i-1);view.querySelector('[data-gallery-next]').onclick=()=>show(i+1);view.querySelector('[data-gallery-zoom]').onclick=()=>slides[i].classList.toggle('zoomed');thumbs.forEach((b,j)=>b.onclick=()=>show(j));document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);if(e.key==='Escape')location.href=location.pathname.replace(/\/photos$/,'')});
+  view.addEventListener('touchstart',e=>{start=e.touches[0].clientX},{passive:true});view.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-start;if(Math.abs(d)>45)show(i+(d<0?1:-1))},{passive:true});show(0);
+});
+document.querySelectorAll('[data-select-photo]').forEach(btn=>btn.addEventListener('click',()=>{const n=Number(btn.dataset.selectPhoto),select=document.querySelector('select[name=image]'),preview=document.querySelector('.selected-preview');if(select)select.value=n;if(preview){preview.style.setProperty('--photo-x',(n%4)*100/3+'%');preview.style.setProperty('--photo-y',Math.floor(n/4)*50+'%')}document.querySelectorAll('[data-select-photo]').forEach(x=>x.classList.toggle('active',x===btn));}));
+document.querySelectorAll('input[type=password]').forEach(input=>{const b=document.createElement('button');b.type='button';b.className='password-toggle';b.textContent='Show';b.setAttribute('aria-label','Show password');b.onclick=()=>{const show=input.type==='password';input.type=show?'text':'password';b.textContent=show?'Hide':'Show';b.setAttribute('aria-label',show?'Hide password':'Show password')};input.parentNode.append(b)});
+document.querySelectorAll('.heart').forEach(b=>b.setAttribute('aria-label',b.querySelector('.fa-solid')?'Remove saved plot':'Save plot'));
+document.querySelectorAll('.mobile-nav a').forEach(a=>{if(a.getAttribute('href')===location.pathname)a.classList.add('active')});
+
