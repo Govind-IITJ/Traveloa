@@ -18,6 +18,9 @@
     </div>
     <div class="navbar-nav ms-auto land-nav-actions">
       <% if (landSite) { %>
+      <button class="land-saved-nav" type="button" data-land-type-shortcut="saved" aria-pressed="false">
+        <i class="fa-regular fa-heart" aria-hidden="true"></i><span>Saved</span>
+      </button>
       <a class="navbar_items d-none d-lg-flex" href="/land/staff">Staff review</a>
       <a id="add" class="navbar_items" href="/land/submit">Sell land</a>
       <% } else { %>
