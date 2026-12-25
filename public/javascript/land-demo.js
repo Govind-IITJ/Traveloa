@@ -160,10 +160,8 @@
     if (sort === "area-desc") listings.sort(function (a, b) { return b.area - a.area; });
 
     var count = document.querySelector("[data-listing-count]");
-    var title = document.querySelector("[data-results-title]");
     var empty = document.querySelector("[data-empty-state]");
     if (count) count.textContent = listings.length + (listings.length === 1 ? " plot" : " plots");
-    if (title) title.firstChild.textContent = savedMode ? "Saved plots " : search ? "Search results " : type !== "all" ? type + " plots " : "Trending plots ";
     resultsElement.replaceChildren();
     if (empty) empty.hidden = listings.length > 0;
     if (!listings.length) return;
